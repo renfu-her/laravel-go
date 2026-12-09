@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>購物車｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="eyebrow">CART</div>
+        <h2>購物車</h2>
+        {{if .Items}}
+        <div class="cardbox">
+        <table class="grid">
+            <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th><th></th></tr></thead>
+            <tbody>
+            {{range .Items}}
+                <tr>
+                    <td>{{.Name}}</td>
+                    <td>NT$ {{.UnitPrice}}</td>
+                    <td>
+                        <button data-dec="{{.DishID}}">−</button>
+                        <span>{{.Qty}}</span>
+                        <button data-inc="{{.DishID}}">＋</button>
+                    </td>
+                    <td>NT$ {{.Subtotal}}</td>
+                    <td><button data-del="{{.DishID}}">移除</button></td>
+                </tr>
+            {{end}}
+            </tbody>
+        </table>
+        <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
+        <p style="text-align:right">
+            <button id="clearCart">清空購物車</button>
+            <a class="btn-line" href="/checkout">前往結帳</a>
+        </p>
+        </div>
+        {{else}}
+        <div class="cardbox" style="padding:40px;text-align:center">
+            <p>購物車是空的，先去菜單逛逛吧。</p>
+            <p><a class="btn-line" href="/menu">查看菜單</a></p>
+        </div>
+        {{end}}
+    </section>
+</div>
+{{template "shared.footer" .}}
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    function api(url, method, body) {
+        return fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+            body: body ? JSON.stringify(body) : undefined
+        });
+    }
+    document.querySelectorAll('[data-inc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var row = b.closest('tr');
+            var qty = Number(row.querySelector('span').textContent) + 1;
+            api('/api/cart/items/' + b.dataset.inc, 'PATCH', { qty: qty }).then(function () { location.reload(); });
+        });
+    });
+    document.querySelectorAll('[data-dec]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var row = b.closest('tr');
+            var qty = Number(row.querySelector('span').textContent) - 1;
+            api('/api/cart/items/' + b.dataset.dec, 'PATCH', { qty: qty }).then(function () { location.reload(); });
+        });
+    });
+    document.querySelectorAll('[data-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            api('/api/cart/items/' + b.dataset.del, 'DELETE').then(function () { location.reload(); });
+        });
+    });
+    var clear = document.getElementById('clearCart');
+    if (clear) clear.addEventListener('click', function () {
+        if (confirm('確定清空購物車嗎？')) api('/api/cart', 'DELETE').then(function () { location.reload(); });
+    });
+    fetch('/api/cart/count').then(function (r) { return r.json(); }).then(function (d) {
+        document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = d.count || 0; });
+    });
+})();
+</script>
+</body>
+</html>

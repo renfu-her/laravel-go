@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>後台登入｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <div class="login-logo">呷呼霸<small>佰元鍋物</small></div>
+        <h1>後台登入</h1>
+        {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+        <form method="POST" action="/admin/login" id="loginForm">
+            {{csrfField}}
+            <label>電子信箱
+                <input type="email" name="email" value="{{.Email}}" required autocomplete="username">
+            </label>
+            <label>密碼
+                <input type="password" name="password" required autocomplete="current-password">
+            </label>
+            <label>驗證碼</label>
+            <div class="captcha-row">
+                <img id="captchaImg" src="/admin/captcha" alt="驗證碼" width="240" height="80">
+                <button type="button" id="captchaRefresh" aria-label="換一組驗證碼">↻</button>
+            </div>
+            <label class="sr-only" for="captchaInput">請輸入上方驗證碼</label>
+            <input id="captchaInput" type="text" name="captcha" placeholder="請輸入上方驗證碼" required autocomplete="off" maxlength="8">
+            <button class="btn-primary" type="submit" id="loginBtn" disabled>登入後台</button>
+        </form>
+    </div>
+<script>
+(function () {
+    var form = document.getElementById('loginForm');
+    var btn = document.getElementById('loginBtn');
+    var img = document.getElementById('captchaImg');
+    function check() {
+        var ok = true;
+        form.querySelectorAll('input[required]').forEach(function (el) {
+            if (!el.value.trim()) ok = false;
+        });
+        btn.disabled = !ok;
+    }
+    form.addEventListener('input', check);
+    check();
+    document.getElementById('captchaRefresh').addEventListener('click', function () {
+        fetch('/admin/captcha/refresh', {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': '{{csrfToken}}' }
+        }).then(function () {
+            img.src = '/admin/captcha?t=' + Date.now();
+        });
+    });
+})();
+</script>
+</body>
+</html>

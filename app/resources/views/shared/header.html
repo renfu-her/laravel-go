@@ -1,0 +1,23 @@
+<header class="site-header">
+    <div class="wrap">
+        <a class="logo" href="/">呷呼霸<small>佰元鍋物</small></a>
+        <nav class="main-nav" id="mainNav">
+            <a href="/#story">關於我們</a>
+            <a href="/#news">最新消息</a>
+            <a href="/menu">菜單介紹</a>
+            <a href="/#stores">全台分店</a>
+            <a href="/#partner">夥伴招募</a>
+            <a href="/#contact">聯絡我們</a>
+            <a href="/cart">購物車 (<span data-cart-count>0</span>)</a>
+        </nav>
+        <script>
+        (function () {
+            fetch('/api/cart/count').then(function (r) { return r.json(); }).then(function (d) {
+                document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = d.count || 0; });
+            }).catch(function () {});
+        })();
+        </script>
+        <a class="btn-line" href="https://line.me/" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <button class="menu-toggle" aria-label="開啟選單" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+    </div>
+</header>

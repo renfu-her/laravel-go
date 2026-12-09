@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>訂單成功｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="eyebrow">ORDERED</div>
+        <h2>訂單成功</h2>
+        <div class="cardbox">
+            <p class="form-ok">感謝您的訂購請於取餐時間到店付款取餐。</p>
+            <p>訂單編號：<strong>{{.Number}}</strong>
+            <span class="status-pill">{{.StatusLabel}}</span></p>
+            <p>取餐分店：{{.StoreName}} ｜ 姓名：{{.CustomerName}} ｜ 電話：{{.Phone}}</p>
+            <table class="grid">
+                <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                <tbody>
+                {{range .Items}}
+                    <tr><td>{{.Name}}</td><td>NT$ {{.Unit}}</td><td>{{.Qty}}</td><td>NT$ {{.Subtotal}}</td></tr>
+                {{end}}
+                </tbody>
+            </table>
+            <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
+            <p><a class="btn-line" href="/order/lookup">查詢訂單狀態</a>
+            <a href="/menu" style="margin-left:12px">繼續點餐</a></p>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

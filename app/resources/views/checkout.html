@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>結帳｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="eyebrow">CHECKOUT</div>
+        <h2>結帳</h2>
+        {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+        <div class="cardbox">
+            <h3>訂單內容（共 {{.Count}} 份）</h3>
+            <table class="grid">
+                <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                <tbody>
+                {{range .Items}}
+                    <tr><td>{{.Name}}</td><td>NT$ {{.UnitPrice}}</td><td>{{.Qty}}</td><td>NT$ {{.Subtotal}}</td></tr>
+                {{end}}
+                </tbody>
+            </table>
+            <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
+        </div>
+        <div class="cardbox" style="margin-top:18px">
+            <h3>取餐資訊（到店付款）</h3>
+            <form class="form-grid" method="POST" action="/api/orders">
+                {{csrfField}}
+                <label>取餐分店
+                    <select name="store_name" required>
+                        <option value="">請選擇分店</option>
+                        {{range .Stores}}<option value="{{.Name}}" {{if eq .Name $.Input.StoreName}}selected{{end}}>{{.Name}}</option>{{end}}
+                    </select>
+                </label>
+                <label>姓名
+                    <input type="text" name="customer_name" value="{{.Input.CustomerName}}" required maxlength="40">
+                </label>
+                <label>電話
+                    <input type="tel" name="phone" value="{{.Input.Phone}}" required placeholder="09xxxxxxxx" maxlength="20">
+                </label>
+                <label>取餐時間（需晚於現在 20 分鐘）
+                    <input type="datetime-local" name="pickup_at" value="{{.Input.PickupAt}}" required>
+                </label>
+                <label>備註（選填）
+                    <textarea name="note" maxlength="300">{{.Input.Note}}</textarea>
+                </label>
+                <p><button class="btn-line" type="submit" style="border:0;cursor:pointer;font-size:16px">送出訂單</button>
+                <a href="/cart">回購物車</a></p>
+            </form>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

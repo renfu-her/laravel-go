@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>訂單 {{.Order.Number}}｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <div class="page-head">
+                <div><h1>訂單 {{.Order.Number}}</h1></div>
+                <a class="link-back" href="/admin/orders">回列表</a>
+            </div>
+            <p>狀態：<strong id="orderStatus">{{.Status}}</strong></p>
+            <p>分店：{{.Order.StoreName}} ｜ 姓名：{{.Order.CustomerName}} ｜ 電話：{{.Order.Phone}}</p>
+            <table class="grid">
+                <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                <tbody>
+                {{range .Items}}
+                    <tr><td>{{.Name}}</td><td>NT$ {{.Unit}}</td><td>{{.Qty}}</td><td>NT$ {{.Subtotal}}</td></tr>
+                {{end}}
+                </tbody>
+            </table>
+            <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
+            {{if .CanChange}}
+            <div class="form-actions">
+                {{range .Next}}<button class="btn-sm" data-status="{{.Value}}">改為「{{.Label}}」</button>{{end}}
+            </div>
+            {{else}}
+            <p style="color:var(--muted)">此訂單已為終態不可再變更。</p>
+            {{end}}
+        </div>
+    </main>
+</div>
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    document.querySelectorAll('[data-status]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            if (!confirm('確定將狀態改為「' + btn.textContent + '」嗎？')) return;
+            fetch(location.pathname + '/status', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                body: JSON.stringify({ status: btn.dataset.status })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+                if (d.ok) location.reload();
+                else alert(d.message || '變更失敗');
+            });
+        });
+    });
+})();
+</script>
+</body>
+</html>

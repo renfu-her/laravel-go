@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>呷呼霸佰元鍋物｜暖心鍋物</title>
+    <meta name="description" content="鮮熬湯底 · 嚴選食材 · 聚餐首選。呷呼霸佰元鍋物，全台分店資訊、最新優惠、人氣鍋物一次看。">
+    <link rel="stylesheet" href="/css/site.css">
+    <style>
+        .cards4 .card:nth-child(4n+1) .art { --a1: #e0574a; --a2: #b98a2f; }
+        .cards4 .card:nth-child(4n+2) .art { --a1: #2e7d5b; --a2: #b98a2f; }
+        .cards4 .card:nth-child(4n+3) .art { --a1: #31456e; --a2: #7a5fb5; }
+        .cards4 .card:nth-child(4n+4) .art { --a1: #a85b23; --a2: #d9a441; }
+        .stores .store:nth-child(3n+1) .art { --a1: #31456e; --a2: #5b7bb5; }
+        .stores .store:nth-child(3n+2) .art { --a1: #2e7d5b; --a2: #7ab55b; }
+        .stores .store:nth-child(3n+3) .art { --a1: #7a3b2e; --a2: #d98841; }
+    </style>
+</head>
+<body>
+{{template "shared.header" .}}
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+        <div>
+            <h1>暖心鍋物</h1>
+            <p class="slogan">鮮熬湯底 · 嚴選食材 · 聚餐首選</p>
+            <p><a class="btn-line" href="/menu">查看完整菜單</a></p>
+        </div>
+        <div class="hero-art" role="img" aria-label="暖心鍋物主視覺">🍲</div>
+    </div>
+</section>
+
+<div class="wrap">
+    <div class="features">
+        {{range .Features}}
+        <div class="feature">
+            <div class="ic">{{.Icon}}</div>
+            <div>{{.Title}}</div>
+            <small>{{.Desc}}</small>
+        </div>
+        {{end}}
+    </div>
+</div>
+
+<div class="wrap">
+    <section class="section" id="menu">
+        <div class="eyebrow">POPULAR SELECTION</div>
+        <h2>人氣鍋物推薦</h2>
+        <a class="more" href="/menu">查看完整菜單 →</a>
+        <div class="cards4">
+            {{range .Dishes}}
+            <article class="card">
+                <div class="art" role="img" aria-label="{{.Name}}">🍲</div>
+                <div class="body">
+                    <h3>{{.Name}}</h3>
+                    <p>{{.Desc}}</p>
+                </div>
+            </article>
+            {{end}}
+        </div>
+    </section>
+
+    <section class="section" id="news">
+        <div class="eyebrow">WHAT'S NEW</div>
+        <h2>最新消息與活動</h2>
+        <a class="more" href="/news">更多優惠 →</a>
+        <div class="cards4">
+            {{range .News}}
+            <article class="card">
+                <div class="art" role="img" aria-label="{{.Title}}">🎉</div>
+                <div class="body">
+                    <div class="date">{{.Date}}</div>
+                    <h3>{{.Title}}</h3>
+                    <p>{{.Summary}}</p>
+                </div>
+            </article>
+            {{end}}
+        </div>
+    </section>
+</div>
+
+<section class="story" id="story">
+    <div class="wrap">
+        <div class="panel">
+            <div class="eyebrow">OUR STORY</div>
+            <h2>關於呷呼霸的初心</h2>
+            <p>從一鍋湯開始，堅持給你最好的味道。呷呼霸嚴選新鮮食材、專用湯底，讓每一餐都吃得飽、吃得開心。</p>
+            <p>我們相信火鍋是最能凝聚情感的料理，從肉品加工到新鮮細節都細心把關，只為端上讓人想再回訪的一餐。</p>
+        </div>
+        <div class="story-art" role="img" aria-label="餐廳實景">🏠</div>
+    </div>
+</section>
+
+<div class="wrap">
+    <section class="section" id="stores">
+        <div class="eyebrow">STORES</div>
+        <h2>全台分店資訊</h2>
+        <div class="stores">
+            {{range .Stores}}
+            <article class="card store">
+                <div class="art" role="img" aria-label="{{.Name}}">🏪</div>
+                <div class="body">
+                    <h3>{{.Name}}</h3>
+                    <p>📍 {{.Address}}</p>
+                    <p class="tel">📞 <a href="tel:{{.Phone}}">{{.Phone}}</a></p>
+                    <p class="links">
+                        {{if .MapsURL}}<a href="{{.MapsURL}}" target="_blank" rel="noopener">地圖</a>{{end}}
+                        {{if .FbURL}}<a href="{{.FbURL}}" target="_blank" rel="noopener">FB</a>{{end}}
+                    </p>
+                </div>
+            </article>
+            {{end}}
+        </div>
+    </section>
+
+    <section class="section" id="reviews">
+        <div class="eyebrow">TESTIMONIALS</div>
+        <h2>顧客的好評與感動</h2>
+        <div class="testis">
+            <div class="testi-track" id="testiTrack">
+                {{range .Testimonials}}
+                <article class="testi">
+                    <div class="stars">{{.Stars}}</div>
+                    <p>「{{.Body}}」</p>
+                    <div class="who"><span class="avatar">{{.ShortName}}</span><span>{{.Name}}</span></div>
+                </article>
+                {{end}}
+            </div>
+            <div class="dots" id="testiDots"></div>
+        </div>
+    </section>
+</div>
+
+{{template "shared.footer" .}}
+<script>
+(function () {
+    var track = document.getElementById('testiTrack');
+    var dots = document.getElementById('testiDots');
+    if (!track || !dots) return;
+    var cards = track.children.length, per = 3, pages = Math.max(1, cards - per + 1), cur = 0;
+    function go(i) {
+        cur = (i + pages) % pages;
+        var w = track.children[0].offsetWidth + 18;
+        track.style.transform = 'translateX(' + (-cur * w) + 'px)';
+        track.style.transition = 'transform .4s';
+        dots.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === cur); });
+    }
+    for (var i = 0; i < pages; i++) {
+        (function (i) {
+            var b = document.createElement('button');
+            b.setAttribute('aria-label', '第' + (i + 1) + '頁');
+            b.onclick = function () { go(i); };
+            dots.appendChild(b);
+        })(i);
+    }
+    go(0);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') go(cur + 1);
+        if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+})();
+</script>
+</body>
+</html>

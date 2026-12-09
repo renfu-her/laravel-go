@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Shell.Title}}｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <div class="page-head">
+                <div>
+                    <h1>{{.Shell.Title}}</h1>
+                    <p>填寫欄位後儲存，更新會停留在目前頁籤</p>
+                </div>
+                <a class="link-back" href="/admin/news">回列表</a>
+            </div>
+            <div class="tabs" style="margin-top:16px">
+                <button type="button" class="on" data-tab="main">消息資料</button>
+                <button type="button" data-tab="seo">SEO 設定</button>
+            </div>
+            {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+            {{if .Saved}}<p class="form-ok">已儲存。</p>{{end}}
+            <form class="form-grid" id="newsForm" method="POST" action="{{if .IsEdit}}/admin/news/{{.ID}}{{else}}/admin/news{{end}}">
+                {{csrfField}}
+                <div id="tab-main">
+                    <label>標題 *</label>
+                    <input type="text" name="title" value="{{.Title}}" required maxlength="120">
+                    <label>副標題</label>
+                    <input type="text" name="subtitle" value="{{.Sub}}" maxlength="120">
+                    <label>摘要</label>
+                    <textarea name="summary" maxlength="500">{{.Summary}}</textarea>
+                    <label>內頁內容</label>
+                    <div class="editor-toolbar">
+                        <span>工具列：字體、大小、文字顏色、背景色、粗體、斜體、底線、連結、插入圖片、清單、對齊</span>
+                    </div>
+                    <div class="editor-toolbar">
+                        <select id="edBlock">
+                            <option value="p">段落</option>
+                            <option value="h2">標題 2</option>
+                            <option value="h3">標題 3</option>
+                        </select>
+                        <button type="button" data-cmd="bold"><b>B</b></button>
+                        <button type="button" data-cmd="italic"><i>I</i></button>
+                        <button type="button" data-cmd="underline"><u>U</u></button>
+                        <button type="button" data-cmd="insertUnorderedList">• 清單</button>
+                        <button type="button" data-cmd="insertOrderedList">1. 清單</button>
+                        <button type="button" data-cmd="justifyLeft">靠左</button>
+                        <button type="button" data-cmd="justifyCenter">置中</button>
+                        <button type="button" id="edLink">連結</button>
+                        <button type="button" id="edImage">插入圖片</button>
+                    </div>
+                    <div id="editorBody" contenteditable="true">{{.BodyHTML}}</div>
+                    <textarea name="body" id="bodyField" hidden></textarea>
+                    <div class="form-row2">
+                        <div><label>連結</label><input type="text" name="link" value="{{.Link}}" maxlength="255"></div>
+                        <div><label>排序</label><input type="text" name="sort" value="{{.Sort}}" inputmode="numeric" placeholder="空白自動排最後"></div>
+                    </div>
+                    <label class="checkline"><input type="checkbox" name="enabled" {{if .Enabled}}checked{{end}}> 啟用</label>
+                    <label>消息圖片 *</label>
+                    <div class="upload-box">
+                        {{if .Image}}<img id="imgPreview" src="{{.Image}}" alt="消息圖片預覽">{{else}}<img id="imgPreview" alt="" style="display:none">{{end}}
+                        <div>
+                            <input type="file" id="imgFile" accept="image/png,image/jpeg,image/gif">
+                            <input type="hidden" name="image" id="imgUrl" value="{{.Image}}">
+                            <p class="upload-hint">支援 PNG、JPG、GIF可點選或拖拉圖片上傳後會保留原尺寸。</p>
+                            <p class="upload-hint" id="imgMsg"></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab-seo" hidden>
+                    <p class="upload-hint">SEO 設定後續開放（meta 標題／描述）。</p>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-add" type="submit">{{if .IsEdit}}更新資料{{else}}新增資料{{end}}</button>
+                    <a class="btn-cancel" href="/admin/news">取消</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+<input type="file" id="edFile" accept="image/png,image/jpeg,image/gif" hidden>
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    document.querySelectorAll('[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            document.getElementById('tab-main').hidden = btn.dataset.tab !== 'main';
+            document.getElementById('tab-seo').hidden = btn.dataset.tab !== 'seo';
+        });
+    });
+    var editor = document.getElementById('editorBody');
+    document.getElementById('edBlock').addEventListener('change', function (e) {
+        document.execCommand('formatBlock', false, e.target.value);
+        editor.focus();
+    });
+    document.querySelectorAll('[data-cmd]').forEach(function (btn) {
+        btn.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            document.execCommand(btn.dataset.cmd, false, null);
+            editor.focus();
+        });
+    });
+    document.getElementById('edLink').addEventListener('click', function () {
+        var url = prompt('請輸入連結網址');
+        if (url) document.execCommand('createLink', false, url);
+        editor.focus();
+    });
+    function uploadFile(file) {
+        return fetch('/admin/uploads', {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': token },
+            body: (function () { var f = new FormData(); f.append('file', file); return f; })()
+        }).then(function (r) { return r.json(); });
+    }
+    document.getElementById('edImage').addEventListener('click', function () {
+        document.getElementById('edFile').click();
+    });
+    document.getElementById('edFile').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        uploadFile(file).then(function (res) {
+            if (res.ok) {
+                editor.focus();
+                document.execCommand('insertImage', false, res.url);
+            } else {
+                alert(res.message || '上傳失敗');
+            }
+        });
+    });
+    var imgFile = document.getElementById('imgFile');
+    var imgPreview = document.getElementById('imgPreview');
+    var imgUrl = document.getElementById('imgUrl');
+    var imgMsg = document.getElementById('imgMsg');
+    imgFile.addEventListener('change', function () {
+        var file = imgFile.files[0];
+        if (!file) return;
+        imgMsg.textContent = '上傳中…';
+        uploadFile(file).then(function (res) {
+            if (res.ok) {
+                imgUrl.value = res.url;
+                imgPreview.src = res.url;
+                imgPreview.style.display = '';
+                imgMsg.textContent = '上傳成功。';
+            } else {
+                imgMsg.textContent = res.message || '上傳失敗';
+            }
+        });
+    });
+    document.getElementById('newsForm').addEventListener('submit', function () {
+        document.getElementById('bodyField').value = editor.innerHTML;
+    });
+})();
+</script>
+</body>
+</html>

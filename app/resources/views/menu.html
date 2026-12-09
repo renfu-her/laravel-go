@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>菜單介紹｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="eyebrow">MENU</div>
+        <h2>菜單介紹</h2>
+        <div class="cards4">
+            {{range .Dishes}}
+            <article class="card">
+                <div class="art" role="img" aria-label="{{.Name}}">🍲</div>
+                <div class="body">
+                    <h3>{{.Name}}</h3>
+                    <p>{{.Desc}}</p>
+                    <p class="price">{{.Price}}</p>
+                    {{if .Badge}}<p class="date">{{.Badge}}</p>{{end}}
+                    <p><button class="btn-addMenu" data-add="{{.ID}}">加入購物車</button></p>
+                </div>
+            </article>
+            {{end}}
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    function refreshCount() {
+        fetch('/api/cart/count').then(function (r) { return r.json(); }).then(function (d) {
+            document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = d.count || 0; });
+        });
+    }
+    document.querySelectorAll('[data-add]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            fetch('/api/cart/items', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                body: JSON.stringify({ dish_id: Number(btn.dataset.add), qty: 1 })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+                if (d.ok) { refreshCount(); btn.textContent = '已加入 ✓'; setTimeout(function () { btn.textContent = '加入購物車'; }, 1200); }
+                else { alert(d.message || '加入失敗'); }
+            });
+        });
+    });
+    refreshCount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>最新消息｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <div class="list-head">
+                <h1>最新消息</h1>
+                <a class="btn-add" href="/admin/news/create">＋ 新增</a>
+            </div>
+            <p class="count" style="color:var(--muted);font-size:14px">{{.From}}-{{.To}} / {{.Total}} 筆資料</p>
+            <form class="list-tools" method="GET" action="/admin/news">
+                <div class="search-box">⌕ <input type="search" name="q" placeholder="搜尋資料" value="{{.Keyword}}"></div>
+                <label class="per-page">每頁
+                    <select name="per_page" onchange="this.form.submit()">
+                        <option value="10" {{if eq .PerPage 10}}selected{{end}}>10</option>
+                        <option value="20" {{if eq .PerPage 20}}selected{{end}}>20</option>
+                        <option value="50" {{if eq .PerPage 50}}selected{{end}}>50</option>
+                    </select>
+                </label>
+            </form>
+            {{if .Rows}}
+            <table class="grid">
+                <thead><tr><th>標題</th><th>副標題</th><th>圖片</th><th>狀態</th><th>操作</th></tr></thead>
+                <tbody>
+                {{range .Rows}}
+                    <tr>
+                        <td>{{.Title}}</td>
+                        <td>{{if .Subtitle}}{{.Subtitle}}{{else}}-{{end}}</td>
+                        <td>{{if .Image}}<img class="thumb" src="{{.Image}}" alt="{{.Title}}">{{else}}<span class="noimg">無圖片</span>{{end}}</td>
+                        <td>
+                            <label class="switch">
+                                <input type="checkbox" data-toggle="{{.ID}}" {{if .Enabled}}checked{{end}}>
+                                <span class="track"></span>
+                            </label>
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                <button class="btn-sm" data-move="{{.ID}}" data-dir="up" title="上移">↑</button>
+                                <button class="btn-sm" data-move="{{.ID}}" data-dir="down" title="下移">↓</button>
+                                <a class="btn-sm" href="/admin/news/{{.ID}}/edit" style="text-decoration:none">編輯</a>
+                                <button class="btn-sm danger" data-del="{{.ID}}">刪除</button>
+                            </div>
+                        </td>
+                    </tr>
+                {{end}}
+                </tbody>
+            </table>
+            <div class="pager">
+                {{if .HasPrev}}<a href="/admin/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.PrevPage}}">‹ 上頁</a>{{end}}
+                {{range .Pages}}<a href="/admin/news?q={{$.Keyword}}&per_page={{$.PerPage}}&page={{.}}" class="{{if eq . $.Page}}on{{end}}">{{.}}</a>{{end}}
+                {{if .HasNext}}<a href="/admin/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.NextPage}}">下頁 ›</a>{{end}}
+            </div>
+            {{else}}
+            <p class="empty">查無資料。</p>
+            {{end}}
+        </div>
+    </main>
+</div>
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    function reload() { location.reload(); }
+    document.querySelectorAll('[data-toggle]').forEach(function (el) {
+        el.addEventListener('change', function () {
+            fetch('/admin/news/' + el.dataset.toggle + '/enabled', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                body: JSON.stringify({ enabled: el.checked })
+            }).then(function (r) { if (!r.ok) reload(); });
+        });
+    });
+    document.querySelectorAll('[data-move]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            fetch('/admin/news/' + el.dataset.move + '/move', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                body: JSON.stringify({ dir: el.dataset.dir })
+            }).then(reload);
+        });
+    });
+    document.querySelectorAll('[data-del]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            if (!confirm('確定刪除這筆消息嗎？')) return;
+            fetch('/admin/news/' + el.dataset.del, {
+                method: 'DELETE',
+                headers: { 'X-CSRF-TOKEN': token }
+            }).then(reload);
+        });
+    });
+})();
+</script>
+</body>
+</html>

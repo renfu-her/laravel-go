@@ -1,0 +1,8 @@
+<aside class="admin-side">
+    <a class="admin-logo" href="/admin/news">呷呼霸<small>佰元鍋物</small></a>
+    <nav>
+        {{range .Modules}}
+        <a href="{{.Path}}" class="{{if eq .Key $.Active}}on{{end}}">{{.Name}}</a>
+        {{end}}
+    </nav>
+</aside>

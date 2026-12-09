@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>訂單查詢｜呷呼霸</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="eyebrow">LOOKUP</div>
+        <h2>訂單查詢</h2>
+        <div class="cardbox">
+            <form class="form-grid" id="lookupForm">
+                <label>訂單編號
+                    <input type="text" id="lkNo" required maxlength="40" placeholder="例如 HB20261209120000xxxx">
+                </label>
+                <label>電話
+                    <input type="tel" id="lkPhone" required maxlength="20" placeholder="訂購時留的電話">
+                </label>
+                <p><button class="btn-line" type="submit" style="border:0;cursor:pointer;font-size:16px">查詢</button></p>
+            </form>
+            <p id="lkMsg" class="form-error" hidden></p>
+            <div id="lkResult" hidden>
+                <p>訂單編號：<strong id="lkNumber"></strong> <span class="status-pill" id="lkStatus"></span></p>
+                <p id="lkMeta"></p>
+                <table class="grid">
+                    <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                    <tbody id="lkItems"></tbody>
+                </table>
+                <p style="text-align:right">總計 <strong id="lkTotal"></strong></p>
+            </div>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+<script>
+(function () {
+    var form = document.getElementById('lookupForm');
+    var msg = document.getElementById('lkMsg');
+    var result = document.getElementById('lkResult');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        msg.hidden = true;
+        result.hidden = true;
+        var q = '/api/orders/lookup?no=' + encodeURIComponent(document.getElementById('lkNo').value.trim()) +
+            '&phone=' + encodeURIComponent(document.getElementById('lkPhone').value.trim());
+        fetch(q).then(function (r) { return r.json().then(function (d) { return { status: r.status, body: d }; }); }).then(function (res) {
+            var d = res.body;
+            if (!d.ok) { msg.textContent = d.message || '查詢失敗'; msg.hidden = false; return; }
+            document.getElementById('lkNumber').textContent = d.order.number;
+            document.getElementById('lkStatus').textContent = d.status_label;
+            document.getElementById('lkMeta').textContent = d.order.store_name + ' ｜ ' + d.order.customer_name;
+            var tb = document.getElementById('lkItems');
+            tb.innerHTML = '';
+            d.items.forEach(function (it) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td></td><td>NT$ ' + it.unit + '</td><td>' + it.qty + '</td><td>NT$ ' + it.subtotal + '</td>';
+                tr.children[0].textContent = it.dish_name;
+                tb.appendChild(tr);
+            });
+            document.getElementById('lkTotal').textContent = 'NT$ ' + d.order.total;
+            result.hidden = false;
+        });
+    });
+})();
+</script>
+</body>
+</html>

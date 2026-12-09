@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Title}}｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <h1>{{.Title}}</h1>
+            <p class="empty">建置中，敬請期待。</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

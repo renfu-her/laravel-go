@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>圖片上傳｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <div class="list-head"><h1>圖片上傳</h1></div>
+            <div class="dropzone" id="dropzone" style="margin-top:16px">
+                點選或拖拉圖片到這裡上傳
+                <br><input type="file" id="libFile" accept="image/png,image/jpeg,image/gif" multiple>
+                <p class="upload-hint">支援 PNG、JPG、GIF（單檔上限 5MB），上傳後保留原尺寸。</p>
+                <p class="upload-hint" id="libMsg"></p>
+            </div>
+            {{if .Rows}}
+            <div class="lib-grid">
+                {{range .Rows}}
+                <figure>
+                    <img src="{{.URL}}" alt="{{.Name}}" loading="lazy">
+                    <figcaption><span>{{.Name}}</span><button data-copy="{{.URL}}">複製</button></figcaption>
+                </figure>
+                {{end}}
+            </div>
+            {{else}}
+            <p class="empty">尚無上傳圖片。</p>
+            {{end}}
+        </div>
+    </main>
+</div>
+<script>
+(function () {
+    var token = '{{csrfToken}}';
+    var zone = document.getElementById('dropzone');
+    var input = document.getElementById('libFile');
+    var msg = document.getElementById('libMsg');
+    function upload(file) {
+        var f = new FormData();
+        f.append('file', file);
+        return fetch('/admin/uploads', { method: 'POST', headers: { 'X-CSRF-TOKEN': token }, body: f })
+            .then(function (r) { return r.json(); });
+    }
+    function handle(files) {
+        var ps = [];
+        for (var i = 0; i < files.length; i++) ps.push(upload(files[i]));
+        msg.textContent = '上傳中…';
+        Promise.all(ps).then(function (rs) {
+            var bad = rs.filter(function (r) { return !r.ok; });
+            msg.textContent = bad.length ? ('部分失敗：' + bad[0].message) : '上傳成功。';
+            if (!bad.length) location.reload();
+        });
+    }
+    input.addEventListener('change', function () { handle(input.files); });
+    ['dragover', 'dragenter'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.remove('over'); });
+    });
+    zone.addEventListener('drop', function (e) { handle(e.dataTransfer.files); });
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(btn.dataset.copy);
+            btn.textContent = '已複製';
+        });
+    });
+})();
+</script>
+</body>
+</html>

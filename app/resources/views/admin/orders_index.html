@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>訂單管理｜後台</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+    {{template "admin.sidebar" .Shell}}
+    <main class="admin-main">
+        <div class="admin-top">
+            <span class="pill">{{.Shell.Admin.Name}}</span>
+            <span class="spacer"></span>
+            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+        </div>
+        <div class="admin-card">
+            <div class="list-head"><h1>訂單管理</h1></div>
+            <p class="count" style="color:var(--muted);font-size:14px">{{.Total}} 筆訂單</p>
+            <form class="list-tools" method="GET" action="/admin/orders">
+                <div class="search-box">⌕ <input type="search" name="q" placeholder="編號／姓名／電話" value="{{.Q}}"></div>
+                <label class="per-page">狀態
+                    <select name="status" onchange="this.form.submit()">
+                        {{range .Statuses}}<option value="{{.Value}}" {{if eq .Value $.Status}}selected{{end}}>{{.Label}}</option>{{end}}
+                    </select>
+                </label>
+                <label class="per-page">分店
+                    <select name="store" onchange="this.form.submit()">
+                        <option value="">全部分店</option>
+                        {{range .Stores}}<option value="{{.Name}}" {{if eq .Name $.Store}}selected{{end}}>{{.Name}}</option>{{end}}
+                    </select>
+                </label>
+            </form>
+            {{if .Rows}}
+            <table class="grid">
+                <thead><tr><th>訂單編號</th><th>時間</th><th>分店</th><th>品項</th><th>金額</th><th>狀態</th><th>操作</th></tr></thead>
+                <tbody>
+                {{range .Rows}}
+                    <tr>
+                        <td>{{.Number}}</td>
+                        <td>{{.CreatedAt}}</td>
+                        <td>{{.StoreName}}</td>
+                        <td>{{.CustomerName}}<br><small style="color:var(--muted)">{{.Phone}}</small></td>
+                        <td>NT$ {{.Total}}</td>
+                        <td>{{.StatusLabel}}</td>
+                        <td><a class="btn-sm" href="/admin/orders/{{.ID}}" style="text-decoration:none">明細</a></td>
+                    </tr>
+                {{end}}
+                </tbody>
+            </table>
+            {{else}}
+            <p class="empty">查無訂單。</p>
+            {{end}}
+        </div>
+    </main>
+</div>
+</body>
+</html>
