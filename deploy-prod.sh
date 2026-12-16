@@ -91,20 +91,30 @@ if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then
   SUDO="sudo"
 fi
 
+# sudo 存在不代表這個帳號被允許（CloudPanel site user 常常只有部分權限，
+# 或根本不在 sudoers），裝失敗時不中斷，改產生 unit 檔交給 root 裝。
+INSTALLED=0
 if [ "$(id -u)" -eq 0 ] || [ -n "$SUDO" ]; then
   echo "==> 安裝 systemd 服務 $SERVICE_NAME"
   # shellcheck disable=SC2086
-  $SUDO install -m 644 "$UNIT_TMP" "/etc/systemd/system/$SERVICE_NAME.service"
-  # shellcheck disable=SC2086
-  $SUDO systemctl daemon-reload
-  # shellcheck disable=SC2086
-  $SUDO systemctl enable --now "$SERVICE_NAME"
-  # shellcheck disable=SC2086
-  $SUDO systemctl restart "$SERVICE_NAME"
-else
+  if $SUDO install -m 644 "$UNIT_TMP" "/etc/systemd/system/$SERVICE_NAME.service" \
+    && $SUDO systemctl daemon-reload \
+    && $SUDO systemctl enable --now "$SERVICE_NAME" \
+    && $SUDO systemctl restart "$SERVICE_NAME"; then
+    INSTALLED=1
+  else
+    echo "警告：安裝 systemd 服務失敗（這個帳號可能沒有 sudo 權限），改由 root 安裝" >&2
+  fi
+fi
+
+if [ "$INSTALLED" != "1" ]; then
   cp "$UNIT_TMP" "$ROOT/$SERVICE_NAME.service"
-  echo "警告：沒有 root／sudo 可用，unit 已產生在 $ROOT/$SERVICE_NAME.service" >&2
-  echo "請用 root 執行：install -m 644 $ROOT/$SERVICE_NAME.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now $SERVICE_NAME" >&2
+  echo "警告：unit 已產生在 $ROOT/$SERVICE_NAME.service，程式本身已部署完成，只剩服務安裝" >&2
+  echo "請用 root 執行以下三行：" >&2
+  echo "  install -m 644 $ROOT/$SERVICE_NAME.service /etc/systemd/system/$SERVICE_NAME.service" >&2
+  echo "  systemctl daemon-reload && systemctl enable --now $SERVICE_NAME && systemctl restart $SERVICE_NAME" >&2
+  echo "  curl -fsS http://127.0.0.1:$PORT/up" >&2
+  exit 0
 fi
 
 # 健康檢查：最多等 10 秒。
