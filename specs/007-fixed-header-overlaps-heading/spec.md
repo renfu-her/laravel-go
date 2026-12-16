@@ -44,3 +44,10 @@
 2. 已部署但瀏覽器快取舊的 `site.css`。判別：伺服器檔案與 `curl http://127.0.0.1:8001/css/site.css` 都有新規則，但瀏覽器畫面仍舊。
 
 處理順序：先跑判別指令；若是情況 1，跑 `SERVER_PORT=8001 ./deploy-prod.sh` 後 root 重裝 unit 並重啟；若是情況 2，瀏覽器硬重新整理（Ctrl+F5）即可，不用重啟服務。
+
+### 正式機判別結果（2026-12-16 晚間）
+
+- 伺服器 `git log` 有 `850e8e4`，磁碟上的 CSS 第 137 行就是新規則，排除情況 1。
+- 服務在 8001 正常運行（`Server running at http://127.0.0.1:8001`）。
+- 在伺服器上 `curl http://127.0.0.1:8001/css/site.css` grep 不到規則、`/cart` 回 400：原因是 curl 的 Host 是 `127.0.0.1`，不符合 `.env` 的 `APP_URL` 網域，被框架以 400 拒絕，與 CSS 內容無關。正確驗法要帶 Host：`curl -H "Host: huhu-demo.ai-tracks.com" http://127.0.0.1:8001/css/site.css`。
+- 因此正式機若仍顯示舊版面，剩下的解釋就是瀏覽器快取舊 `site.css`，用 Ctrl+F5 或無痕視窗確認即可。
