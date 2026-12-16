@@ -35,3 +35,12 @@
 ## 驗證紀錄
 
 2026-12-16 本機驗證：`go build` 成功、`go test ./...` 通過；headless Chrome 截圖確認 `/cart`（1440）、`/menu`（1440、390）三個畫面的第一個標題都完整顯示在 header 下方，不再被蓋住。待伺服器 pull 並重新部署（`SERVER_PORT=8001 ./deploy-prod.sh`）後在正式機確認。
+
+## 正式機追蹤（2026-12-16 稍後）
+
+使用者回報正式機購物車截圖與修復前相同（eyebrow 仍被 header 切到）。程式碼面已確認修復在 `850e8e4` 且本機截圖通過，所以正式機這張圖只可能是兩種狀態之一：
+
+1. 伺服器尚未 pull 到 `850e8e4`（CSS 檔還是舊版）。判別：伺服器上 `grep -n "wrap > section" app/public/css/site.css` 無輸出。
+2. 已部署但瀏覽器快取舊的 `site.css`。判別：伺服器檔案與 `curl http://127.0.0.1:8001/css/site.css` 都有新規則，但瀏覽器畫面仍舊。
+
+處理順序：先跑判別指令；若是情況 1，跑 `SERVER_PORT=8001 ./deploy-prod.sh` 後 root 重裝 unit 並重啟；若是情況 2，瀏覽器硬重新整理（Ctrl+F5）即可，不用重啟服務。
