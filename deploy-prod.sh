@@ -15,7 +15,7 @@ APP_DIR="$ROOT/app"
 BIN="$APP_DIR/huhu-server"
 SERVICE_NAME="${SERVICE_NAME:-huhu-demo}"
 SITE_USER="${SITE_USER:-$(id -un)}"
-PORT="${SERVER_PORT:-8000}"
+PORT="${SERVER_PORT:-8001}"
 APP_URL_OVERRIDE="${APP_URL:-}"
 
 case "$PORT" in
