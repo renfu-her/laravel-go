@@ -46,3 +46,6 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+- `hotpot-admin-backend` — Project-specific `/backend` admin: login with captcha and IP throttling, admin shell/modules, news CMS CRUD pattern, uploads, and order management.
+- `session-cart-checkout` — Project-specific session cart and checkout: session JSON cart, storefront JSON APIs in the web group, order placement transaction, and guest order lookup.
+- `laravel-go-data-layer` — Project-specific data layer conventions: plain-struct models, typed `db.Table` helpers, the order status state machine, numbered migrations, and idempotent seeders.

@@ -12,7 +12,7 @@ func TestTheHomePageRenders(t *testing.T) {
 	client.Get("/").
 		AssertOK().
 		AssertViewIs("home").
-		AssertSee("暖心鍋物").
+		AssertSee("呼呼鍋物").
 		AssertSee("紅蝦干貝海陸鍋").
 		AssertSee("12月限定").
 		AssertSee("林口仁愛店").

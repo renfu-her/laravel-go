@@ -1,4 +1,4 @@
-# Implementation Plan: 前台暖心鍋物官網首頁
+# Implementation Plan: 前臺呼呼鍋物官網首頁
 
 **Branch**: `001-hotpot-frontend` | **Date**: 2026-12-09 | **Spec**: `specs/001-hotpot-frontend/spec.md`
 

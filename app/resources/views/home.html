@@ -1,164 +1,184 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<!-- kind: place | palette: client brand (warm paper, pot red) via start.mjs brand, pairing figtree+Noto Sans TC | nav: nav-split adapted (shared app header) | footer: footer-columns | rhythm: colour-band | buttons: block | mark: client steam logo | offer: pair | place: story | type moment: none (name in close) | rooms: side | moment: word-highlight in #moment -->
+<html lang="zh-Hant" data-type="place" data-buttons="block" data-motion>
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>呷呼霸佰元鍋物｜暖心鍋物</title>
-    <meta name="description" content="鮮熬湯底 · 嚴選食材 · 聚餐首選。呷呼霸佰元鍋物，全台分店資訊、最新優惠、人氣鍋物一次看。">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>呼呼鍋物｜百元平價鍋物，全台分店</title>
+    <meta name="description" content="呼呼鍋物是百元平價鍋物店：鮮熬湯底、嚴選食材，線上點好到店取餐，全台分店資訊與人氣鍋物一次看。">
+    <meta name="page-type" content="place">
+    <meta name="site-kind" content="other">
+    <meta name="page-kind" content="place">
+    <meta name="theme-color" content="#f3efe6">
+    <meta property="og:title" content="呼呼鍋物｜百元平價鍋物，全台分店">
+    <meta property="og:description" content="鮮熬湯底、嚴選食材，線上點好到店取餐。">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:image" content="/img/photo-f155392618.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/site.css">
-    <style>
-        .cards4 .card:nth-child(4n+1) .art { --a1: #e0574a; --a2: #b98a2f; }
-        .cards4 .card:nth-child(4n+2) .art { --a1: #2e7d5b; --a2: #b98a2f; }
-        .cards4 .card:nth-child(4n+3) .art { --a1: #31456e; --a2: #7a5fb5; }
-        .cards4 .card:nth-child(4n+4) .art { --a1: #a85b23; --a2: #d9a441; }
-        .stores .store:nth-child(3n+1) .art { --a1: #31456e; --a2: #5b7bb5; }
-        .stores .store:nth-child(3n+2) .art { --a1: #2e7d5b; --a2: #7ab55b; }
-        .stores .store:nth-child(3n+3) .art { --a1: #7a3b2e; --a2: #d98841; }
-    </style>
+    <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 </head>
 <body>
 {{template "shared.header" .}}
+<main id="top">
 
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="wrap">
-        <div>
-            <h1>暖心鍋物</h1>
-            <p class="slogan">鮮熬湯底 · 嚴選食材 · 聚餐首選</p>
-            <p><a class="btn-line" href="/menu">查看完整菜單</a></p>
+<section class="hero hero--photo" data-enter aria-labelledby="hero-h">
+    <div class="hero-photo">
+        <img src="/img/photo-f155392618.webp" srcset="/img/photo-f155392618-960.webp 960w, /img/photo-f155392618.webp 1280w" sizes="100vw" width="1280" height="960" alt="桌上放著煮著蔬菜與肉片的鍋物，旁邊是一盤生牛肉片" fetchpriority="high" data-source="stand-in" data-subject="place">
+    </div>
+    <div class="wrap hero-words">
+        <h1 id="hero-h">呼呼鍋物，百元平價鍋物</h1>
+        <div class="hero-side">
+            <p class="hero-lead">鮮熬湯底、嚴選食材，線上點好到店取餐。鍋物 NT$149 起，全台多家分店。</p>
+            <a class="btn-primary" href="/menu" data-primary>線上點餐</a>
         </div>
-        <div class="hero-art" role="img" aria-label="暖心鍋物主視覺">🍲</div>
     </div>
 </section>
 
-<div class="wrap">
-    <div class="features">
-        {{range .Features}}
-        <div class="feature">
-            <div class="ic">{{.Icon}}</div>
-            <div>{{.Title}}</div>
-            <small>{{.Desc}}</small>
-        </div>
-        {{end}}
-    </div>
-</div>
-
-<div class="wrap">
-    <section class="section" id="menu">
-        <div class="eyebrow">POPULAR SELECTION</div>
-        <h2>人氣鍋物推薦</h2>
-        <a class="more" href="/menu">查看完整菜單 →</a>
-        <div class="cards4">
-            {{range .Dishes}}
-            <article class="card">
-                <div class="art" role="img" aria-label="{{.Name}}">🍲</div>
-                <div class="body">
-                    <h3>{{.Name}}</h3>
-                    <p>{{.Desc}}</p>
-                </div>
-            </article>
-            {{end}}
-        </div>
-    </section>
-
-    <section class="section" id="news">
-        <div class="eyebrow">WHAT'S NEW</div>
-        <h2>最新消息與活動</h2>
-        <a class="more" href="/news">更多優惠 →</a>
-        <div class="cards4">
-            {{range .News}}
-            <article class="card">
-                <div class="art" role="img" aria-label="{{.Title}}">🎉</div>
-                <div class="body">
-                    <div class="date">{{.Date}}</div>
-                    <h3>{{.Title}}</h3>
-                    <p>{{.Summary}}</p>
-                </div>
-            </article>
-            {{end}}
-        </div>
-    </section>
-</div>
-
-<section class="story" id="story">
+<section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
     <div class="wrap">
-        <div class="panel">
-            <div class="eyebrow">OUR STORY</div>
-            <h2>關於呷呼霸的初心</h2>
-            <p>從一鍋湯開始，堅持給你最好的味道。呷呼霸嚴選新鮮食材、專用湯底，讓每一餐都吃得飽、吃得開心。</p>
-            <p>我們相信火鍋是最能凝聚情感的料理，從肉品加工到新鮮細節都細心把關，只為端上讓人想再回訪的一餐。</p>
+        <div class="section-head">
+            <h2 id="visit-h">全台分店</h2>
+            <p class="head-line">到店付款取餐，先看好離你最近的一家。</p>
         </div>
-        <div class="story-art" role="img" aria-label="餐廳實景">🏠</div>
-    </div>
-</section>
-
-<div class="wrap">
-    <section class="section" id="stores">
-        <div class="eyebrow">STORES</div>
-        <h2>全台分店資訊</h2>
-        <div class="stores">
+        <div class="store-rows">
             {{range .Stores}}
-            <article class="card store">
-                <div class="art" role="img" aria-label="{{.Name}}">🏪</div>
-                <div class="body">
-                    <h3>{{.Name}}</h3>
-                    <p>📍 {{.Address}}</p>
-                    <p class="tel">📞 <a href="tel:{{.Phone}}">{{.Phone}}</a></p>
-                    <p class="links">
-                        {{if .MapsURL}}<a href="{{.MapsURL}}" target="_blank" rel="noopener">地圖</a>{{end}}
-                        {{if .FbURL}}<a href="{{.FbURL}}" target="_blank" rel="noopener">FB</a>{{end}}
-                    </p>
-                </div>
+            <article class="store-row">
+                <h3>{{.Name}}</h3>
+                <p class="addr">{{.Address}}</p>
+                <p class="tel"><a href="tel:{{.Phone}}">{{.Phone}}</a></p>
+                <p class="links">
+                    {{if .MapsURL}}<a href="{{.MapsURL}}" target="_blank" rel="noopener">地圖</a>{{end}}
+                    {{if and .FbURL (ne .FbURL "#")}}<a href="{{.FbURL}}" target="_blank" rel="noopener">臉書</a>{{end}}
+                </p>
             </article>
             {{end}}
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="section" id="reviews">
-        <div class="eyebrow">TESTIMONIALS</div>
-        <h2>顧客的好評與感動</h2>
-        <div class="testis">
-            <div class="testi-track" id="testiTrack">
-                {{range .Testimonials}}
-                <article class="testi">
-                    <div class="stars">{{.Stars}}</div>
-                    <p>「{{.Body}}」</p>
-                    <div class="who"><span class="avatar">{{.ShortName}}</span><span>{{.Name}}</span></div>
-                </article>
-                {{end}}
-            </div>
-            <div class="dots" id="testiDots"></div>
+<section class="section section--alt" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="menu-h">人氣鍋物</h2>
+            <a class="more link" href="/menu">查看完整菜單</a>
         </div>
-    </section>
-</div>
+        <div class="offer-grid">
+            <div class="rows dish-rows">
+                <p class="offer-facts-line"><span class="offer-facts">{{range $i, $f := .Features}}{{if $i}} · {{end}}{{$f.Title}}{{end}}</span></p>
+                {{range .Dishes}}
+                <div class="row">
+                    <div class="row-main">
+                        <span class="row-name">{{.Name}}{{if .Badge}} <span class="badge">{{.Badge}}</span>{{end}}</span>
+                        {{if .Desc}}<span class="row-desc">{{.Desc}}</span>{{end}}
+                    </div>
+                    <span class="row-price">{{.Price}}</span>
+                </div>
+                {{end}}
+                {{if not .Dishes}}<p class="row-desc">今日菜單準備中，請查看完整菜單。</p>{{end}}
+            </div>
+            <div class="offer-photos">
+                <figure class="pl-photo"><img src="/img/photo-f146624771.webp" srcset="/img/photo-f146624771-500.webp 500w, /img/photo-f146624771-960.webp 960w, /img/photo-f146624771.webp 1280w" sizes="(max-width:639px) 342px, 588px" width="1280" height="960" alt="桌上放著兩盤肉片與海鮮，旁邊是煮著湯的鍋物" loading="lazy" decoding="async" data-source="stand-in" data-subject="dish"></figure>
+                <figure class="pl-photo"><img src="/img/photo-f117819763.webp" srcset="/img/photo-f117819763-500.webp 500w, /img/photo-f117819763-960.webp 960w, /img/photo-f117819763.webp 1280w" sizes="(max-width:639px) 342px, 588px" width="1280" height="960" alt="鴛鴦鍋裡煮著蔬菜、菇類與肉片" loading="lazy" decoding="async" data-source="stand-in" data-subject="dish"></figure>
+            </div>
+        </div>
+    </div>
+</section>
 
+<section class="section moment-statement" id="moment" data-moment="word-highlight" aria-label="品牌主張">
+    <div class="wrap">
+        <p class="statement-text" id="statementText"><span>鮮熬湯底、</span><span>嚴選食材、</span><span>新鮮蔬菜，</span><span>一個人吃飽，</span><span>一家人聚餐都剛好。</span></p>
+    </div>
+</section>
+
+<section class="section" id="story" aria-labelledby="story-h">
+    <div class="wrap story-grid">
+        <div class="story-text">
+            <p class="eyebrow">我們的故事</p>
+            <h2 id="story-h">呼呼鍋物品牌故事</h2>
+            <p>呼呼鍋物從一鍋湯開始，相信火鍋是最能凝聚情感的一餐。從湯底熬製到食材挑選都自己把關，只為了讓每一餐都吃得飽、吃得開心。</p>
+            <p>百元價格、實在份量，是街邊小店想給日常的溫暖。</p>
+            <a class="link" href="/#visit">看全台分店</a>
+        </div>
+        <figure class="pl-photo story-photo"><img src="/img/photo-f65341867.webp" srcset="/img/photo-f65341867-500.webp 500w, /img/photo-f65341867-960.webp 960w, /img/photo-f65341867.webp 1280w" sizes="(max-width:639px) 342px, 588px" width="1280" height="843" alt="一大鍋蔬菜、豆腐與粉條煮在湯裡" loading="lazy" decoding="async" data-source="stand-in" data-subject="place"></figure>
+    </div>
+</section>
+
+<section class="section section--alt" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="news-h">最新消息與優惠</h2>
+            <p class="head-line">加購價與期間優惠，開鍋前先看一眼。</p>
+        </div>
+        <div class="rows news-rows">
+            {{range .News}}
+            <article class="row news-row">
+                <span class="row-date">{{.Date}}</span>
+                <div class="row-main">
+                    <h3 class="row-name">{{.Title}}</h3>
+                    {{if .Summary}}<p class="row-desc">{{.Summary}}</p>{{end}}
+                </div>
+            </article>
+            {{end}}
+            {{if not .News}}<p class="row-desc">目前沒有消息，請查看完整菜單。</p>{{end}}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="reviews-h">顧客評價</h2>
+            <p class="head-line">吃過的人怎麼說。</p>
+        </div>
+        <div class="testi-grid">
+            {{range .Testimonials}}
+            <article class="testi">
+                <div class="stars" aria-label="評分 {{.Stars}}">{{.Stars}}</div>
+                <p>「{{.Body}}」</p>
+                <div class="who"><span class="avatar" aria-hidden="true">{{.ShortName}}</span><span>{{.Name}}</span></div>
+            </article>
+            {{end}}
+        </div>
+    </div>
+</section>
+
+<section class="close-band" aria-labelledby="close-h">
+    <div class="wrap close-inner">
+        <div class="close-text">
+            <h2 id="close-h">今天想吃哪一鍋</h2>
+            <p>鍋物 NT$149 起，線上點好，到店付款取餐。</p>
+            <a class="btn-primary btn-primary--inv" href="/menu" data-primary>線上點餐</a>
+            <p class="close-name" aria-hidden="true">呼呼鍋物</p>
+        </div>
+        <figure class="pl-photo close-photo"><img src="/img/photo-f130145636.webp" srcset="/img/photo-f130145636-500.webp 500w, /img/photo-f130145636-960.webp 960w, /img/photo-f130145636.webp 1280w" sizes="(max-width:639px) 342px, 588px" width="1280" height="960" alt="鍋物與一桌蔬菜海鮮配料" loading="lazy" decoding="async" data-source="stand-in" data-subject="place"></figure>
+    </div>
+</section>
+
+</main>
 {{template "shared.footer" .}}
 <script>
 (function () {
-    var track = document.getElementById('testiTrack');
-    var dots = document.getElementById('testiDots');
-    if (!track || !dots) return;
-    var cards = track.children.length, per = 3, pages = Math.max(1, cards - per + 1), cur = 0;
-    function go(i) {
-        cur = (i + pages) % pages;
-        var w = track.children[0].offsetWidth + 18;
-        track.style.transform = 'translateX(' + (-cur * w) + 'px)';
-        track.style.transition = 'transform .4s';
-        dots.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === cur); });
+    var el = document.getElementById('statementText');
+    if (!el) return;
+    var words = el.querySelectorAll('span');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        words.forEach(function (w) { w.classList.add('on'); });
+        return;
     }
-    for (var i = 0; i < pages; i++) {
-        (function (i) {
-            var b = document.createElement('button');
-            b.setAttribute('aria-label', '第' + (i + 1) + '頁');
-            b.onclick = function () { go(i); };
-            dots.appendChild(b);
-        })(i);
+    function paint() {
+        var r = el.getBoundingClientRect();
+        var mid = window.innerHeight * 0.5;
+        var p = (mid - r.top) / Math.max(1, r.height);
+        p = Math.max(0, Math.min(1, p));
+        var n = Math.floor(p * words.length + 0.5);
+        words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
     }
-    go(0);
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') go(cur + 1);
-        if (e.key === 'ArrowLeft') go(cur - 1);
-    });
+    addEventListener('scroll', paint, { passive: true });
+    paint();
 })();
 </script>
 </body>

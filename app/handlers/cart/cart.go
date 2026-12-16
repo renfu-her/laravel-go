@@ -221,14 +221,17 @@ func ShowMenu(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	type row struct {
-		ID    int64
-		Name  string
-		Desc  string
-		Price string
-		Badge string
+		ID     int64
+		Name   string
+		Desc   string
+		Price  string
+		Badge  string
+		Image  string
+		Alt    string
+		Source string
 	}
 	rows := make([]row, 0, len(dishes))
-	for _, d := range dishes {
+	for i, d := range dishes {
 		desc := ""
 		if d.Description != nil {
 			desc = *d.Description
@@ -240,6 +243,9 @@ func ShowMenu(r *web.Request) *web.Response {
 		rows = append(rows, row{
 			ID: d.ID, Name: d.Name, Desc: desc,
 			Price: "NT$ " + itoa(d.PriceCents/100), Badge: badge,
+			Image:  models.DishImageURL(d.Image, i),
+			Alt:    d.Name + "，鍋物與配料",
+			Source: models.DishImageSource(d.Image),
 		})
 	}
 	return web.View("menu", map[string]any{"Dishes": rows})

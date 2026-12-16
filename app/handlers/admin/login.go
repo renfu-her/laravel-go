@@ -55,7 +55,7 @@ func freshCaptcha(r *web.Request) string {
 
 func ShowLogin(r *web.Request) *web.Response {
 	if currentAdmin(r) != nil {
-		return web.Redirect("/admin/news")
+		return web.Redirect("/backend/news")
 	}
 	return web.View("admin.login", map[string]any{
 		"Error": "",
@@ -122,10 +122,10 @@ func StoreLogin(r *web.Request) *web.Response {
 		return fail("此帳號沒有後台權限。")
 	}
 	loginReset(ip)
-	return web.Redirect("/admin/news")
+	return web.Redirect("/backend/news")
 }
 
 func DestroySession(r *web.Request) *web.Response {
 	_ = auth.Logout(r)
-	return web.Redirect("/admin/login")
+	return web.Redirect("/backend/login")
 }

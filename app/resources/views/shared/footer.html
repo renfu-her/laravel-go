@@ -1,6 +1,36 @@
 <footer class="site-footer" id="contact">
-    <div class="wrap">
-        <span class="logo" style="font-size:18px">呷呼霸<small>佰元鍋物</small></span>
-        <span class="copy">© 2026 呷呼霸 All Rights Reserved.</span>
+    <div class="wrap footer-cols">
+        <div class="footer-brand">
+            <span class="logo"><svg class="steam" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 3c-1 2.5 1 4.5 0 7"/><path d="M12 3c-1 2.5 1 4.5 0 7"/><path d="M17 3c-1 2.5 1 4.5 0 7"/><path d="M4 14h16c0 4-3.5 6.5-8 6.5s-8-2.5-8-6.5Z"/></svg>呼呼鍋物<small>百元鍋物</small></span>
+            <p>全台分店，線上點好到店取餐。</p>
+        </div>
+        <nav aria-label="頁尾連結">
+            <a href="/menu">菜單介紹</a>
+            <a href="/order/lookup">訂單查詢</a>
+            <a href="/cart">購物車</a>
+            <a href="https://line.me/" target="_blank" rel="noopener">加入 LINE 好友</a>
+        </nav>
+    </div>
+    <div class="wrap legal-row">
+        <span>© 2026 呼呼鍋物 All Rights Reserved.</span>
+        <span>Photographs via Wikimedia Commons</span>
     </div>
 </footer>
+<nav class="actionbar" aria-label="手機點餐列">
+    <a class="btn-primary" href="/menu">線上點餐</a>
+</nav>
+<script>
+(function () {
+    var bar = document.querySelector('.actionbar');
+    if (!bar || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('show'); return; }
+    var primaries = document.querySelectorAll('[data-primary]');
+    var state = new Map();
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { state.set(e.target, e.isIntersecting); });
+        var anyVisible = false;
+        state.forEach(function (v) { if (v) anyVisible = true; });
+        bar.classList.toggle('show', !anyVisible);
+    }, { threshold: 0 });
+    primaries.forEach(function (el) { state.set(el, false); io.observe(el); });
+})();
+</script>

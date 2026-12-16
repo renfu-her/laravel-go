@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: 無截圖。依火鍋店（呷呼霸佰元鍋物）情境＋先前結論收斂：前台購物車 view、後台訂單 API、管理介面訂單 view 三層一次做。圖片上傳見 `002-admin-backend`，前台首頁見 `001-hotpot-frontend`。
+**Input**: 無截圖。依火鍋店（呼呼鍋物）情境＋先前結論收斂：前台購物車 view、後台訂單 API、管理介面訂單 view 三層一次做。圖片上傳見 `002-admin-backend`，前台首頁見 `001-hotpot-frontend`。
 
 ## User Scenarios & Testing
 

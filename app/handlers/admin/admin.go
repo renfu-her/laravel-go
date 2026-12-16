@@ -14,18 +14,18 @@ type Module struct {
 }
 
 var Modules = []Module{
-	{Key: "uploads", Name: "圖片上傳", Path: "/admin/uploads"},
-	{Key: "news", Name: "最新消息", Path: "/admin/news"},
-	{Key: "dishes", Name: "人氣鍋物推薦", Path: "/admin/dishes"},
-	{Key: "menus", Name: "菜單介紹", Path: "/admin/menus"},
-	{Key: "stores", Name: "全台分店", Path: "/admin/stores"},
-	{Key: "partners", Name: "夥伴招募", Path: "/admin/partners"},
-	{Key: "applications", Name: "夥伴招募表單", Path: "/admin/applications"},
-	{Key: "contacts", Name: "聯絡我們", Path: "/admin/contacts"},
-	{Key: "testimonials", Name: "顧客好評", Path: "/admin/testimonials"},
-	{Key: "users", Name: "帳號管理", Path: "/admin/users"},
-	{Key: "seo", Name: "SEO 設定", Path: "/admin/seo"},
-	{Key: "orders", Name: "訂單管理", Path: "/admin/orders"},
+	{Key: "uploads", Name: "圖片上傳", Path: "/backend/uploads"},
+	{Key: "news", Name: "最新消息", Path: "/backend/news"},
+	{Key: "dishes", Name: "人氣鍋物推薦", Path: "/backend/dishes"},
+	{Key: "menus", Name: "菜單介紹", Path: "/backend/menus"},
+	{Key: "stores", Name: "全台分店", Path: "/backend/stores"},
+	{Key: "partners", Name: "夥伴招募", Path: "/backend/partners"},
+	{Key: "applications", Name: "夥伴招募表單", Path: "/backend/applications"},
+	{Key: "contacts", Name: "聯絡我們", Path: "/backend/contacts"},
+	{Key: "testimonials", Name: "顧客好評", Path: "/backend/testimonials"},
+	{Key: "users", Name: "帳號管理", Path: "/backend/users"},
+	{Key: "seo", Name: "SEO 設定", Path: "/backend/seo"},
+	{Key: "orders", Name: "訂單管理", Path: "/backend/orders"},
 }
 
 func currentAdmin(r *web.Request) *models.User {
@@ -51,9 +51,9 @@ func RequireAdmin(r *web.Request, next web.Next) *web.Response {
 			return web.JSON(map[string]any{"message": "Forbidden."}).WithStatus(403)
 		}
 		if !auth.Check(r) {
-			return web.Redirect("/admin/login")
+			return web.Redirect("/backend/login")
 		}
-		return web.Redirect("/admin/login")
+		return web.Redirect("/backend/login")
 	}
 	return next(r)
 }

@@ -13,12 +13,12 @@
         <div class="admin-top">
             <span class="pill">{{.Shell.Admin.Name}}</span>
             <span class="spacer"></span>
-            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+            <form method="POST" action="/backend/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
         </div>
         <div class="admin-card">
             <div class="page-head">
                 <div><h1>訂單 {{.Order.Number}}</h1></div>
-                <a class="link-back" href="/admin/orders">回列表</a>
+                <a class="link-back" href="/backend/orders">回列表</a>
             </div>
             <p>狀態：<strong id="orderStatus">{{.Status}}</strong></p>
             <p>分店：{{.Order.StoreName}} ｜ 姓名：{{.Order.CustomerName}} ｜ 電話：{{.Order.Phone}}</p>

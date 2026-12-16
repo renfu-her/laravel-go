@@ -37,7 +37,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	// Placeholder until its feature lands (follow-up).
 	route.Get("/news", placeholder("消息列表建置中，敬請期待。"))
 
-	admin := route.Prefix("/admin")
+	admin := route.Prefix("/backend")
 	admin.Get("/login", adminH.ShowLogin).Name("login")
 	admin.Post("/login", adminH.StoreLogin)
 	admin.Post("/logout", adminH.DestroySession)
@@ -46,7 +46,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	admin.Middleware(auth.Authenticate{}, web.MiddlewareFunc(adminH.RequireAdmin)).Group(func(route *routing.Router) {
 		route.Get("/", func(*web.Request) *web.Response {
-			return web.Redirect("/admin/news")
+			return web.Redirect("/backend/news")
 		})
 
 		route.Get("/news", adminH.ListNews)

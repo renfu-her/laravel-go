@@ -13,15 +13,15 @@
         <div class="admin-top">
             <span class="pill">{{.Shell.Admin.Name}}</span>
             <span class="spacer"></span>
-            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+            <form method="POST" action="/backend/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
         </div>
         <div class="admin-card">
             <div class="list-head">
                 <h1>最新消息</h1>
-                <a class="btn-add" href="/admin/news/create">＋ 新增</a>
+                <a class="btn-add" href="/backend/news/create">＋ 新增</a>
             </div>
             <p class="count" style="color:var(--muted);font-size:14px">{{.From}}-{{.To}} / {{.Total}} 筆資料</p>
-            <form class="list-tools" method="GET" action="/admin/news">
+            <form class="list-tools" method="GET" action="/backend/news">
                 <div class="search-box">⌕ <input type="search" name="q" placeholder="搜尋資料" value="{{.Keyword}}"></div>
                 <label class="per-page">每頁
                     <select name="per_page" onchange="this.form.submit()">
@@ -50,7 +50,7 @@
                             <div class="row-actions">
                                 <button class="btn-sm" data-move="{{.ID}}" data-dir="up" title="上移">↑</button>
                                 <button class="btn-sm" data-move="{{.ID}}" data-dir="down" title="下移">↓</button>
-                                <a class="btn-sm" href="/admin/news/{{.ID}}/edit" style="text-decoration:none">編輯</a>
+                                <a class="btn-sm" href="/backend/news/{{.ID}}/edit" style="text-decoration:none">編輯</a>
                                 <button class="btn-sm danger" data-del="{{.ID}}">刪除</button>
                             </div>
                         </td>
@@ -59,9 +59,9 @@
                 </tbody>
             </table>
             <div class="pager">
-                {{if .HasPrev}}<a href="/admin/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.PrevPage}}">‹ 上頁</a>{{end}}
-                {{range .Pages}}<a href="/admin/news?q={{$.Keyword}}&per_page={{$.PerPage}}&page={{.}}" class="{{if eq . $.Page}}on{{end}}">{{.}}</a>{{end}}
-                {{if .HasNext}}<a href="/admin/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.NextPage}}">下頁 ›</a>{{end}}
+                {{if .HasPrev}}<a href="/backend/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.PrevPage}}">‹ 上頁</a>{{end}}
+                {{range .Pages}}<a href="/backend/news?q={{$.Keyword}}&per_page={{$.PerPage}}&page={{.}}" class="{{if eq . $.Page}}on{{end}}">{{.}}</a>{{end}}
+                {{if .HasNext}}<a href="/backend/news?q={{.Keyword}}&per_page={{.PerPage}}&page={{.NextPage}}">下頁 ›</a>{{end}}
             </div>
             {{else}}
             <p class="empty">查無資料。</p>
@@ -75,7 +75,7 @@
     function reload() { location.reload(); }
     document.querySelectorAll('[data-toggle]').forEach(function (el) {
         el.addEventListener('change', function () {
-            fetch('/admin/news/' + el.dataset.toggle + '/enabled', {
+            fetch('/backend/news/' + el.dataset.toggle + '/enabled', {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
                 body: JSON.stringify({ enabled: el.checked })
@@ -84,7 +84,7 @@
     });
     document.querySelectorAll('[data-move]').forEach(function (el) {
         el.addEventListener('click', function () {
-            fetch('/admin/news/' + el.dataset.move + '/move', {
+            fetch('/backend/news/' + el.dataset.move + '/move', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
                 body: JSON.stringify({ dir: el.dataset.dir })
@@ -94,7 +94,7 @@
     document.querySelectorAll('[data-del]').forEach(function (el) {
         el.addEventListener('click', function () {
             if (!confirm('確定刪除這筆消息嗎？')) return;
-            fetch('/admin/news/' + el.dataset.del, {
+            fetch('/backend/news/' + el.dataset.del, {
                 method: 'DELETE',
                 headers: { 'X-CSRF-TOKEN': token }
             }).then(reload);

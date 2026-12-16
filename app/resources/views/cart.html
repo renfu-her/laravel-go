@@ -3,40 +3,46 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>購物車｜呷呼霸</title>
+    <title>購物車｜呼呼鍋物</title>
     <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 {{template "shared.header" .}}
 <div class="wrap">
     <section class="section">
-        <div class="eyebrow">CART</div>
-        <h2>購物車</h2>
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">購物車</p>
+                <h2>確認這餐吃什麼</h2>
+            </div>
+        </div>
         {{if .Items}}
         <div class="cardbox">
         <table class="grid">
-            <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th><th></th></tr></thead>
+            <thead><tr><th>品項</th><th class="num">單價</th><th>數量</th><th class="num">小計</th><th></th></tr></thead>
             <tbody>
             {{range .Items}}
                 <tr>
                     <td>{{.Name}}</td>
-                    <td>NT$ {{.UnitPrice}}</td>
+                    <td class="num">NT$ {{.UnitPrice}}</td>
                     <td>
-                        <button data-dec="{{.DishID}}">−</button>
-                        <span>{{.Qty}}</span>
-                        <button data-inc="{{.DishID}}">＋</button>
+                        <span class="qty">
+                            <button data-dec="{{.DishID}}" aria-label="減少一份">−</button>
+                            <span>{{.Qty}}</span>
+                            <button data-inc="{{.DishID}}" aria-label="增加一份">＋</button>
+                        </span>
                     </td>
-                    <td>NT$ {{.Subtotal}}</td>
+                    <td class="num">NT$ {{.Subtotal}}</td>
                     <td><button data-del="{{.DishID}}">移除</button></td>
                 </tr>
             {{end}}
             </tbody>
         </table>
-        <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
-        <p style="text-align:right">
-            <button id="clearCart">清空購物車</button>
+        <p class="total-line">總計 <strong>NT$ {{.Total}}</strong></p>
+        <div class="row-actions">
+            <button class="link-quiet" id="clearCart" style="background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer">清空購物車</button>
             <a class="btn-line" href="/checkout">前往結帳</a>
-        </p>
+        </div>
         </div>
         {{else}}
         <div class="cardbox" style="padding:40px;text-align:center">
@@ -60,14 +66,14 @@
     document.querySelectorAll('[data-inc]').forEach(function (b) {
         b.addEventListener('click', function () {
             var row = b.closest('tr');
-            var qty = Number(row.querySelector('span').textContent) + 1;
+            var qty = Number(row.querySelector('.qty span').textContent) + 1;
             api('/api/cart/items/' + b.dataset.inc, 'PATCH', { qty: qty }).then(function () { location.reload(); });
         });
     });
     document.querySelectorAll('[data-dec]').forEach(function (b) {
         b.addEventListener('click', function () {
             var row = b.closest('tr');
-            var qty = Number(row.querySelector('span').textContent) - 1;
+            var qty = Number(row.querySelector('.qty span').textContent) - 1;
             api('/api/cart/items/' + b.dataset.dec, 'PATCH', { qty: qty }).then(function () { location.reload(); });
         });
     });

@@ -3,29 +3,33 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>結帳｜呷呼霸</title>
+    <title>結帳｜呼呼鍋物</title>
     <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 {{template "shared.header" .}}
 <div class="wrap">
     <section class="section">
-        <div class="eyebrow">CHECKOUT</div>
-        <h2>結帳</h2>
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">結帳</p>
+                <h2>填寫取餐資訊</h2>
+            </div>
+        </div>
         {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
         <div class="cardbox">
             <h3>訂單內容（共 {{.Count}} 份）</h3>
             <table class="grid">
-                <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                <thead><tr><th>品項</th><th class="num">單價</th><th class="num">數量</th><th class="num">小計</th></tr></thead>
                 <tbody>
                 {{range .Items}}
-                    <tr><td>{{.Name}}</td><td>NT$ {{.UnitPrice}}</td><td>{{.Qty}}</td><td>NT$ {{.Subtotal}}</td></tr>
+                    <tr><td>{{.Name}}</td><td class="num">NT$ {{.UnitPrice}}</td><td class="num">{{.Qty}}</td><td class="num">NT$ {{.Subtotal}}</td></tr>
                 {{end}}
                 </tbody>
             </table>
-            <p style="text-align:right;font-size:18px">總計 <strong>NT$ {{.Total}}</strong></p>
+            <p class="total-line">總計 <strong>NT$ {{.Total}}</strong></p>
         </div>
-        <div class="cardbox" style="margin-top:18px">
+        <div class="cardbox" style="margin-top:16px">
             <h3>取餐資訊（到店付款）</h3>
             <form class="form-grid" method="POST" action="/api/orders">
                 {{csrfField}}
@@ -47,8 +51,10 @@
                 <label>備註（選填）
                     <textarea name="note" maxlength="300">{{.Input.Note}}</textarea>
                 </label>
-                <p><button class="btn-line" type="submit" style="border:0;cursor:pointer;font-size:16px">送出訂單</button>
-                <a href="/cart">回購物車</a></p>
+                <div class="row-actions" style="justify-content:flex-start">
+                    <button class="btn-line" type="submit" style="font-size:16px">送出訂單</button>
+                    <a class="link-quiet" href="/cart">回購物車</a>
+                </div>
             </form>
         </div>
     </section>

@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>後台登入｜呷呼霸</title>
+    <title>後台登入｜呼呼鍋物</title>
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body class="login-page">
     <div class="login-card">
-        <div class="login-logo">呷呼霸<small>佰元鍋物</small></div>
+        <div class="login-logo">呼呼鍋物<small>百元鍋物</small></div>
         <h1>後台登入</h1>
         {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
-        <form method="POST" action="/admin/login" id="loginForm">
+        <form method="POST" action="/backend/login" id="loginForm">
             {{csrfField}}
             <label>電子信箱
                 <input type="email" name="email" value="{{.Email}}" required autocomplete="username">
@@ -21,7 +21,7 @@
             </label>
             <label>驗證碼</label>
             <div class="captcha-row">
-                <img id="captchaImg" src="/admin/captcha" alt="驗證碼" width="240" height="80">
+                <img id="captchaImg" src="/backend/captcha" alt="驗證碼" width="240" height="80">
                 <button type="button" id="captchaRefresh" aria-label="換一組驗證碼">↻</button>
             </div>
             <label class="sr-only" for="captchaInput">請輸入上方驗證碼</label>
@@ -44,11 +44,11 @@
     form.addEventListener('input', check);
     check();
     document.getElementById('captchaRefresh').addEventListener('click', function () {
-        fetch('/admin/captcha/refresh', {
+        fetch('/backend/captcha/refresh', {
             method: 'POST',
             headers: { 'X-CSRF-TOKEN': '{{csrfToken}}' }
         }).then(function () {
-            img.src = '/admin/captcha?t=' + Date.now();
+            img.src = '/backend/captcha?t=' + Date.now();
         });
     });
 })();

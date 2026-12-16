@@ -1,12 +1,13 @@
-# 呷呼霸 Laravel Go
+# 呼呼鍋物 Laravel Go
 
-暖心鍋物官網：前台形象首頁 ＋ 後台管理（最新消息 CMS、圖片上傳、訂單管理）＋ 購物車與訂單結帳，全站跑在 [Laravel Go](https://laravel.com/go/docs)（Go 1.27、SQLite、server-rendered views）。
+呼呼鍋物官網：前台形象首頁 ＋ 後台管理（最新消息 CMS、圖片上傳、訂單管理）＋ 購物車與訂單結帳，全站跑在 [Laravel Go](https://laravel.com/go/docs)（Go 1.27、SQLite、server-rendered views）。
 
 ## 目錄結構
 
 ```text
 laravel-go/
 ├── README.md                 # 本文件
+├── deploy-dev.sh             # 本機一鍵啟動：migrate → db:seed → laravel dev
 ├── specs/                    # spec-kit 規格、plan、tasks（001 前台／002 後台／003 購物車）
 ├── .specify/                 # spec-kit 骨架
 └── app/                      # Laravel Go 應用（module app）
@@ -32,6 +33,8 @@ laravel db:seed   # 種子資料：7 道鍋、5 則消息、7 間店、3 則好�
 laravel dev       # 開站 http://localhost:8000
 ```
 
+或在根目錄執行 `./deploy-dev.sh`（Git Bash／WSL／Linux／macOS），一次跑完 migrate、db:seed 與 `laravel dev`（無 `laravel` CLI 時自動改用 `go run .`）。
+
 測試：`go test ./...`（含首頁、登入、CRUD、上傳、結帳全鏈、狀態機、限流）。
 
 ## 帳號與頁面
@@ -41,10 +44,10 @@ laravel dev       # 開站 http://localhost:8000
 | 前台首頁 | `/` | Hero、5 特色、人氣鍋物、最新消息、品牌故事、分店、好評 |
 | 菜單／購物車／結帳 | `/menu` `/cart` `/checkout` | session 購物車、到店付款 |
 | 訂單查詢 | `/order/lookup` | 編號＋電話查狀態 |
-| 後台登入 | `/admin/login` | `admin@admin.com`／`admin123`（本機種子，上線前請更換） |
-| 後台 | `/admin/news` `/admin/uploads` `/admin/orders` … | 消息 CRUD、圖庫、訂單＋狀態機 |
+| 後台登入 | `/backend/login` | `admin@admin.com`／`Admin@123`（本機種子、上線前請更換） |
+| 後台 | `/backend/news` `/backend/uploads` `/backend/orders` … | 消息 CRUD、圖庫、訂單＋狀態機 |
 
-主要 API：`GET /api/menu`、`GET /api/cart`、`POST /api/cart/items`、`PATCH /api/cart/items/{dish}`、`DELETE /api/cart[/items/{dish}]`、`POST /api/orders`（限流 30/min）、`GET /api/orders/lookup`、`PATCH /admin/orders/{id}/status`。
+主要 API：`GET /api/menu`、`GET /api/cart`、`POST /api/cart/items`、`PATCH /api/cart/items/{dish}`、`DELETE /api/cart[/items/{dish}]`、`POST /api/orders`（限流 30/min）、`GET /api/orders/lookup`、`PATCH /backend/orders/{id}/status`。
 
 ## 規格文件
 

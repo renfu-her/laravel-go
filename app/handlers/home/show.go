@@ -1,6 +1,9 @@
 package home
 
 import (
+	"net/url"
+	"regexp"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -16,14 +19,21 @@ type Feature struct {
 }
 
 type DishView struct {
-	Name string
-	Desc string
+	Name   string
+	Desc   string
+	Price  string
+	Badge  string
+	Image  string
+	Alt    string
+	Source string
 }
 
 type NewsView struct {
 	Title   string
 	Summary string
 	Date    string
+	Image   string
+	Alt     string
 }
 
 type TestimonialView struct {
@@ -47,6 +57,19 @@ type PageData struct {
 	News         []NewsView
 	Stores       []StoreView
 	Testimonials []TestimonialView
+}
+
+var houseNoRe = regexp.MustCompile(`\d+(-\d+)?號`)
+
+// mapSearchURL builds an OpenStreetMap search from street and district only
+// (house number stripped), per the taste-skill address rule.
+func mapSearchURL(address string) string {
+	q := houseNoRe.ReplaceAllString(address, "")
+	q = strings.TrimSpace(q)
+	if q == "" {
+		return ""
+	}
+	return "https://www.openstreetmap.org/search?query=" + url.QueryEscape(q)
 }
 
 func strVal(s *string) string {
@@ -84,11 +107,11 @@ func Show(r *web.Request) *web.Response {
 
 	data := PageData{
 		Features: []Feature{
-			{Icon: "🍲", Title: "海陸講究", Desc: "每日直送 · 香濃湯底"},
-			{Icon: "🥩", Title: "嚴選食材", Desc: "精選肉品新鮮海鮮"},
-			{Icon: "🥬", Title: "新鮮蔬菜", Desc: "產地直送爽脆配菜"},
-			{Icon: "🍨", Title: "自助吧暢享", Desc: "飲品 · 冰品自由暢享"},
-			{Icon: "👨‍👩‍👧", Title: "聚餐首選", Desc: "多人同樂闔家用餐"},
+			{Icon: "flame", Title: "鮮熬湯底", Desc: "每日現熬 · 香濃暖胃"},
+			{Icon: "meat", Title: "嚴選食材", Desc: "精選肉品新鮮海鮮"},
+			{Icon: "leaf", Title: "新鮮蔬菜", Desc: "產地直送爽脆配菜"},
+			{Icon: "cup", Title: "自助吧暢享", Desc: "飲品 · 冰品自由暢享"},
+			{Icon: "users", Title: "聚餐首選", Desc: "多人同樂闔家用餐"},
 		},
 	}
 
@@ -96,7 +119,15 @@ func Show(r *web.Request) *web.Response {
 		if i >= 4 {
 			break
 		}
-		data.Dishes = append(data.Dishes, DishView{Name: d.Name, Desc: strVal(d.Description)})
+		data.Dishes = append(data.Dishes, DishView{
+			Name:   d.Name,
+			Desc:   strVal(d.Description),
+			Price:  "NT$ " + strconv.Itoa(d.PriceCents/100),
+			Badge:  strVal(d.Badge),
+			Image:  models.DishImageURL(d.Image, i),
+			Alt:    d.Name + "，鍋物與配料",
+			Source: models.DishImageSource(d.Image),
+		})
 	}
 	for i, n := range news {
 		if i >= 4 {
@@ -111,7 +142,7 @@ func Show(r *web.Request) *web.Response {
 	for _, s := range stores {
 		data.Stores = append(data.Stores, StoreView{
 			Name: s.Name, Address: s.Address, Phone: s.Phone,
-			MapsURL: strVal(s.MapsURL), FbURL: strVal(s.FbURL),
+			MapsURL: mapSearchURL(s.Address), FbURL: strVal(s.FbURL),
 		})
 	}
 	for _, t := range testimonials {

@@ -13,7 +13,7 @@
         <div class="admin-top">
             <span class="pill">{{.Shell.Admin.Name}}</span>
             <span class="spacer"></span>
-            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+            <form method="POST" action="/backend/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
         </div>
         <div class="admin-card">
             <div class="page-head">
@@ -21,7 +21,7 @@
                     <h1>{{.Shell.Title}}</h1>
                     <p>填寫欄位後儲存，更新會停留在目前頁籤</p>
                 </div>
-                <a class="link-back" href="/admin/news">回列表</a>
+                <a class="link-back" href="/backend/news">回列表</a>
             </div>
             <div class="tabs" style="margin-top:16px">
                 <button type="button" class="on" data-tab="main">消息資料</button>
@@ -29,7 +29,7 @@
             </div>
             {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
             {{if .Saved}}<p class="form-ok">已儲存。</p>{{end}}
-            <form class="form-grid" id="newsForm" method="POST" action="{{if .IsEdit}}/admin/news/{{.ID}}{{else}}/admin/news{{end}}">
+            <form class="form-grid" id="newsForm" method="POST" action="{{if .IsEdit}}/backend/news/{{.ID}}{{else}}/backend/news{{end}}">
                 {{csrfField}}
                 <div id="tab-main">
                     <label>標題 *</label>
@@ -81,7 +81,7 @@
                 </div>
                 <div class="form-actions">
                     <button class="btn-add" type="submit">{{if .IsEdit}}更新資料{{else}}新增資料{{end}}</button>
-                    <a class="btn-cancel" href="/admin/news">取消</a>
+                    <a class="btn-cancel" href="/backend/news">取消</a>
                 </div>
             </form>
         </div>
@@ -117,7 +117,7 @@
         editor.focus();
     });
     function uploadFile(file) {
-        return fetch('/admin/uploads', {
+        return fetch('/backend/uploads', {
             method: 'POST',
             headers: { 'X-CSRF-TOKEN': token },
             body: (function () { var f = new FormData(); f.append('file', file); return f; })()

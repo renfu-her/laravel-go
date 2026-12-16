@@ -211,7 +211,7 @@ func StoreNews(r *web.Request) *web.Response {
 		form.Error = "儲存失敗請再試一次。"
 		return web.View("admin.news_edit", form)
 	}
-	return web.Redirect("/admin/news")
+	return web.Redirect("/backend/news")
 }
 
 func nullIf(s string) any {
@@ -266,7 +266,7 @@ func UpdateNews(r *web.Request) *web.Response {
 		form.Error = "儲存失敗請再試一次。"
 		return web.View("admin.news_edit", form)
 	}
-	return web.Redirect("/admin/news/" + strconv.FormatInt(id, 10) + "/edit?saved=1")
+	return web.Redirect("/backend/news/" + strconv.FormatInt(id, 10) + "/edit?saved=1")
 }
 
 func DestroyNews(r *web.Request) *web.Response {

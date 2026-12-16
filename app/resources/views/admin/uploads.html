@@ -13,7 +13,7 @@
         <div class="admin-top">
             <span class="pill">{{.Shell.Admin.Name}}</span>
             <span class="spacer"></span>
-            <form method="POST" action="/admin/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
+            <form method="POST" action="/backend/logout" style="display:inline">{{csrfField}}<button class="icon-btn" title="登出">⎋</button></form>
         </div>
         <div class="admin-card">
             <div class="list-head"><h1>圖片上傳</h1></div>
@@ -47,7 +47,7 @@
     function upload(file) {
         var f = new FormData();
         f.append('file', file);
-        return fetch('/admin/uploads', { method: 'POST', headers: { 'X-CSRF-TOKEN': token }, body: f })
+        return fetch('/backend/uploads', { method: 'POST', headers: { 'X-CSRF-TOKEN': token }, body: f })
             .then(function (r) { return r.json(); });
     }
     function handle(files) {

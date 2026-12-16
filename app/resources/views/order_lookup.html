@@ -3,15 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>訂單查詢｜呷呼霸</title>
+    <title>訂單查詢｜呼呼鍋物</title>
     <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 {{template "shared.header" .}}
 <div class="wrap">
     <section class="section">
-        <div class="eyebrow">LOOKUP</div>
-        <h2>訂單查詢</h2>
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">訂單查詢</p>
+                <h2>查這筆訂單的狀態</h2>
+            </div>
+        </div>
         <div class="cardbox">
             <form class="form-grid" id="lookupForm">
                 <label>訂單編號
@@ -20,17 +24,19 @@
                 <label>電話
                     <input type="tel" id="lkPhone" required maxlength="20" placeholder="訂購時留的電話">
                 </label>
-                <p><button class="btn-line" type="submit" style="border:0;cursor:pointer;font-size:16px">查詢</button></p>
+                <div class="row-actions" style="justify-content:flex-start">
+                    <button class="btn-line" type="submit" style="font-size:16px">查詢</button>
+                </div>
             </form>
             <p id="lkMsg" class="form-error" hidden></p>
             <div id="lkResult" hidden>
-                <p>訂單編號：<strong id="lkNumber"></strong> <span class="status-pill" id="lkStatus"></span></p>
+                <p class="status-line"><strong id="lkNumber"></strong><span class="status-dot" aria-hidden="true"></span><span class="st" id="lkStatus"></span></p>
                 <p id="lkMeta"></p>
                 <table class="grid">
-                    <thead><tr><th>品項</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+                    <thead><tr><th>品項</th><th class="num">單價</th><th class="num">數量</th><th class="num">小計</th></tr></thead>
                     <tbody id="lkItems"></tbody>
                 </table>
-                <p style="text-align:right">總計 <strong id="lkTotal"></strong></p>
+                <p class="total-line">總計 <strong id="lkTotal"></strong></p>
             </div>
         </div>
     </section>
@@ -57,7 +63,7 @@
             tb.innerHTML = '';
             d.items.forEach(function (it) {
                 var tr = document.createElement('tr');
-                tr.innerHTML = '<td></td><td>NT$ ' + it.unit + '</td><td>' + it.qty + '</td><td>NT$ ' + it.subtotal + '</td>';
+                tr.innerHTML = '<td></td><td class="num">NT$ ' + it.unit + '</td><td class="num">' + it.qty + '</td><td class="num">NT$ ' + it.subtotal + '</td>';
                 tr.children[0].textContent = it.dish_name;
                 tb.appendChild(tr);
             });

@@ -41,16 +41,22 @@ func tableEmpty(ctx context.Context, table string) (bool, error) {
 	return n == 0, nil
 }
 
+// seedAdmin ensures the backend admin account exists with the seeded password.
+// Re-running the seeder syncs the password and admin flag so local dev stays
+// in sync; it never touches other accounts.
 func seedAdmin(ctx context.Context, now time.Time) error {
+	hashed, err := hash.Make(ctx, "Admin@123")
+	if err != nil {
+		return err
+	}
 	exists, err := db.Table("users").Where("email", "=", "admin@admin.com").Exists(ctx)
 	if err != nil {
 		return err
 	}
 	if exists {
-		return nil
-	}
-	hashed, err := hash.Make(ctx, "admin123")
-	if err != nil {
+		_, err = db.Table("users").Where("email", "=", "admin@admin.com").Update(ctx, db.Values{
+			"password": hashed, "is_admin": true, "updated_at": now,
+		})
 		return err
 	}
 	return db.Table("users").Insert(ctx, db.Values{

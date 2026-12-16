@@ -119,34 +119,34 @@ func TestOrderFullChain(t *testing.T) {
 		AssertNotFound()
 
 	// Same session logs in as admin and manages the order.
-	client.Get("/admin/login").AssertOK()
-	client.Post("/admin/login", url.Values{
+	client.Get("/backend/login").AssertOK()
+	client.Post("/backend/login", url.Values{
 		"email":    {"admin@admin.com"},
-		"password": {"admin123"},
+		"password": {"Admin@123"},
 		"captcha":  {"test123"},
 	}).AssertOK()
-	client.Get("/admin/orders").AssertOK().AssertSee(number)
-	client.Get(fmt.Sprintf("/admin/orders/%d", id)).AssertOK().AssertSee(number)
+	client.Get("/backend/orders").AssertOK().AssertSee(number)
+	client.Get(fmt.Sprintf("/backend/orders/%d", id)).AssertOK().AssertSee(number)
 
 	// Illegal jump new -> done is rejected.
-	client.PatchJSON(fmt.Sprintf("/admin/orders/%d/status", id), map[string]any{"status": "done"}).
+	client.PatchJSON(fmt.Sprintf("/backend/orders/%d/status", id), map[string]any{"status": "done"}).
 		AssertUnprocessable()
 	// Legal flow: new -> preparing -> ready -> done.
-	client.PatchJSON(fmt.Sprintf("/admin/orders/%d/status", id), map[string]any{"status": "preparing"}).
+	client.PatchJSON(fmt.Sprintf("/backend/orders/%d/status", id), map[string]any{"status": "preparing"}).
 		AssertOK().AssertJSONPath("label", "備餐中")
-	client.PatchJSON(fmt.Sprintf("/admin/orders/%d/status", id), map[string]any{"status": "ready"}).
+	client.PatchJSON(fmt.Sprintf("/backend/orders/%d/status", id), map[string]any{"status": "ready"}).
 		AssertOK()
-	client.PatchJSON(fmt.Sprintf("/admin/orders/%d/status", id), map[string]any{"status": "done"}).
+	client.PatchJSON(fmt.Sprintf("/backend/orders/%d/status", id), map[string]any{"status": "done"}).
 		AssertOK()
 	// Terminal state is locked.
-	client.PatchJSON(fmt.Sprintf("/admin/orders/%d/status", id), map[string]any{"status": "cancelled"}).
+	client.PatchJSON(fmt.Sprintf("/backend/orders/%d/status", id), map[string]any{"status": "cancelled"}).
 		AssertUnprocessable()
 }
 
 func TestAdminOrdersRequireLogin(t *testing.T) {
 	client := tests.New(t)
 	guest := client.NewBrowser()
-	guest.Get("/admin/orders").AssertOK().AssertSee("後台登入")
+	guest.Get("/backend/orders").AssertOK().AssertSee("後台登入")
 }
 
 func TestCheckoutThrottle(t *testing.T) {
