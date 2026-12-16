@@ -132,6 +132,9 @@ html.m-enter-done .hero-words > * { opacity: 1; transition: opacity 400ms var(--
 
 /* 區塊：高度跟著內容走，不再強制一屏高，避免中間留下大片空白 */
 .section { padding: 64px 0; }
+/* 非首頁頁面（.wrap 直接包 section）：第一個 section 要讓出固定 header 高度，
+ * 否則標題會被 header 蓋住。首頁 section 是 main 的直接子元素，不吃這條。 */
+.wrap > section.section:first-child { padding-top: calc(var(--nav-h) + 48px); }
 .section--alt { background: var(--g-alt); }
 .section-head { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
 .eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; margin: 0 0 8px; }
