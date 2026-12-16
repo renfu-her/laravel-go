@@ -1,0 +1,17 @@
+# huhu-demo.ai-tracks.com 的 systemd unit 範本。
+# deploy-prod.sh 會把 __APP_DIR__、__SITE_USER__、__PORT__ 換成實際值後安裝到
+# /etc/systemd/system/huhu-demo.service，這個範本本身不要直接啟用。
+[Unit]
+Description=Huhu Hot Pot website (Laravel Go)
+After=network.target
+
+[Service]
+Type=simple
+User=__SITE_USER__
+WorkingDirectory=__APP_DIR__
+ExecStart=__APP_DIR__/huhu-server serve --host=127.0.0.1 --port=__PORT__
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

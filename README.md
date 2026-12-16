@@ -59,3 +59,13 @@ laravel dev       # 開站 http://localhost:8000
 - 圖片上傳存原檔（PNG／JPG／GIF≤5MB）；WebP 需要 CGO（libwebp），有 C 工具鏈再開 `handlers/admin/uploads.go` 的 `webpEnabled`。
 - `CAPTCHA_TEST_CODE` 環境變數只給測試用，正式機不要設。
 - 更換 `APP_KEY`、admin 密碼，`APP_DEBUG=false`。
+
+## 正式機部署（CloudPanel Reverse Proxy）
+
+CloudPanel 沒有 Go 應用類型，正式機用 Reverse Proxy：先在 CloudPanel 建站（網域 `huhu-demo.ai-tracks.com` → Reverse Proxy Url `http://127.0.0.1:8000`），再在伺服器專案根目錄跑 `./deploy-prod.sh`。Script 會建立 production `.env`（範本 `app/.env.production.example`）、編譯 `app/huhu-server`、跑 migrate／seed、安裝並啟動 systemd 服務（範本 `deploy/huhu-demo.service`），最後檢查 `/up`。
+
+```bash
+SITE_USER=ai-tracks-huhu-demo ./deploy-prod.sh
+```
+
+多開站台時每個站用自己的 port，例如 `SERVER_PORT=8001 SITE_USER=<site-user> SERVICE_NAME=<name> ./deploy-prod.sh`，Reverse Proxy Url 的 port 要和程式監聽 port 一致。
