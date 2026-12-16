@@ -22,6 +22,13 @@ case "$PORT" in
   ''|*[!0-9]*) echo "錯誤：SERVER_PORT 必須是數字，收到「$PORT」" >&2; exit 1 ;;
 esac
 
+# 先拉最新程式碼，再重新執行自己，避免 bash 讀到一半被 pull 更新的腳本內容。
+if [ -z "${DEPLOY_PULLED:-}" ]; then
+  echo "==> git pull --no-edit"
+  git -C "$ROOT" pull --no-edit
+  DEPLOY_PULLED=1 exec "$0" "$@"
+fi
+
 cd "$APP_DIR"
 
 # 正式機 .env：不存在就用 production 範本建立。
