@@ -55,3 +55,7 @@
 ### 瀏覽器證據（2026-12-16 晚間，使用者回報）
 
 DevTools Elements 顯示 `main#top > div.wrap > section.section`，右側 Styles 只套到 `.section { padding: 64px 0 }`（`site.css:134`），沒有 `.wrap > section.section:first-child` 這條規則。伺服器磁碟檔案第 137 行有該規則，所以瀏覽器載入的是修復前的快取 CSS。清除快取（Ctrl+F5 硬重新整理或無痕視窗）後即會套用新規則，無需再改程式或重啟服務。
+
+### 正式機最終驗證（2026-12-16 晚間）
+
+伺服器上帶正確 Host 驗證通過：`curl -H "Host: huhu-demo.ai-tracks.com" http://127.0.0.1:8001/css/site.css` grep 得到第 137 行新規則，`/cart` 回 200。伺服器端結案；瀏覽器端僅剩清快取（Ctrl+F5 或無痕視窗）。
