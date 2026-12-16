@@ -115,12 +115,12 @@ button { font-family: inherit; }
 .more { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Place hero：整幅照片在頂（無字、無遮罩），文字在下方 ground */
-.hero { background: var(--g-main); display: flex; flex-direction: column; min-height: 100svh; }
-.hero-photo { height: 480px; overflow: hidden; margin-top: var(--nav-h); flex: none; position: relative; }
+.hero { background: var(--g-main); display: flex; flex-direction: column; }
+.hero-photo { height: min(440px, 52svh); overflow: hidden; margin-top: var(--nav-h); flex: none; position: relative; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
 .hero-words {
     display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px;
-    padding-top: 40px; padding-bottom: 64px; align-items: start;
+    padding-top: 32px; padding-bottom: 40px; align-items: start;
 }
 .hero h1 { font-size: 48px; line-height: 1.1; margin: 0; max-width: 12em; }
 .hero-lead { font-size: 20px; line-height: 1.5; color: var(--secondary); margin: 8px 0 24px; max-width: 32em; }
@@ -130,8 +130,8 @@ html.m-enter-done .hero-words > * { opacity: 1; transition: opacity 400ms var(--
 @keyframes heroSettle { from { transform: scale(1.05); } to { transform: scale(1); } }
 .hero-photo img { animation: heroSettle 1100ms var(--ease) both; }
 
-/* 區塊：一區一屏為目標，h2 在頂行 */
-.section { padding: 120px 0 72px; min-height: calc(var(--h, 1) * 100svh); }
+/* 區塊：高度跟著內容走，不再強制一屏高，避免中間留下大片空白 */
+.section { padding: 64px 0; }
 .section--alt { background: var(--g-alt); }
 .section-head { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
 .eyebrow { color: var(--muted); font-size: 13px; font-weight: 500; margin: 0 0 8px; }
@@ -145,9 +145,8 @@ html.m-enter-done .hero-words > * { opacity: 1; transition: opacity 400ms var(--
 .pl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease); }
 figure.pl-photo:hover img, a:hover > .pl-photo img { transform: scale(1.03); }
 
-#visit { --h: 1; }
 /* 分店列：店名、地址、電話、地圖 */
-.store-rows { margin-top: 48px; }
+.store-rows { margin-top: 28px; }
 .store-row {
     display: grid; grid-template-columns: 1fr 1.4fr auto auto; column-gap: 24px; align-items: baseline;
     padding: 14px 0; border-bottom: 1px solid var(--line);
@@ -171,13 +170,13 @@ figure.pl-photo:hover img, a:hover > .pl-photo img { transform: scale(1.03); }
     display: inline-block; font-size: 13px; font-weight: 500; color: var(--accent-deep);
     background: var(--accent-soft); border-radius: 2px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px;
 }
-.offer-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 56px; align-items: start; }
+.offer-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 32px; align-items: start; }
 .offer-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.offer-photos .pl-photo { aspect-ratio: 4 / 5; }
+.offer-photos .pl-photo { aspect-ratio: 4 / 3; }
 
-/* 品牌主張 moment：捲到中央時逐詞轉深 */
-.moment-statement { display: flex; align-items: center; }
-.statement-text { font-size: clamp(32px, 4.5vw, 56px); line-height: 1.35; font-weight: 500; margin: 0; max-width: 20em; }
+/* 品牌主張 moment：捲到中央時逐詞轉深；只是一條緊湊的橫幅，不獨占一屏 */
+.moment-statement { display: flex; align-items: center; padding: 48px 0; }
+.statement-text { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.4; font-weight: 500; margin: 0; max-width: 24em; }
 .statement-text span { color: rgba(42, 29, 23, .45); transition: color 300ms var(--ease); }
 .statement-text span.on { color: var(--ink); }
 
@@ -185,18 +184,18 @@ figure.pl-photo:hover img, a:hover > .pl-photo img { transform: scale(1.03); }
 .story-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
 .story-text h2 { margin-bottom: 24px; }
 .story-text p { font-size: 20px; line-height: 1.5; color: var(--secondary); margin: 0 0 16px; }
-.story-photo { aspect-ratio: 4 / 3; margin-top: 48px; }
+.story-photo { aspect-ratio: 4 / 3; }
 
 /* 消息列 */
-.news-rows { margin-top: 48px; }
-.rows .news-row { display: grid; grid-template-columns: 78px 1fr; column-gap: 24px; align-items: baseline; padding: 24px 0; }
+.news-rows { margin-top: 28px; }
+.rows .news-row { display: grid; grid-template-columns: 78px 1fr; column-gap: 24px; align-items: baseline; padding: 16px 0; }
 .news-row .row-date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
 .news-row h3.row-name { font-size: 20px; line-height: 1.4; margin: 0; }
 .news-row p.row-desc { margin-top: 4px; max-width: 60em; }
 
 /* 評價：靜態三卡，無輪播 */
-.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-.testi { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 32px; min-height: 480px; display: flex; flex-direction: column; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+.testi { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 24px; display: flex; flex-direction: column; }
 .testi .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; }
 .testi p { font-size: 18px; line-height: 1.6; margin: 16px 0 0; }
 .testi .who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 32px; font-size: 16px; font-weight: 500; }
@@ -206,12 +205,12 @@ figure.pl-photo:hover img, a:hover > .pl-photo img { transform: scale(1.03); }
 }
 
 /* 收尾品牌帶：close 在品牌色上 */
-.close-band { background: var(--accent); color: #fff; padding: 120px 0 72px; min-height: calc(var(--h, 1) * 100svh); display: flex; align-items: flex-start; }
+.close-band { background: var(--accent); color: #fff; padding: 72px 0 56px; display: flex; align-items: flex-start; }
 .close-inner { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; width: min(100% - 48px, 1200px); }
 .close-band p { font-size: 20px; line-height: 1.5; color: #fff; margin: 16px 0 24px; }
 .close-band .btn-primary { flex: none; }
-.close-photo { aspect-ratio: 4 / 3; margin-top: 40px; }
-.close-name { font-size: clamp(56px, 9vw, 128px); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; margin: 48px 0 0; color: #fff; }
+.close-photo { aspect-ratio: 4 / 3; }
+.close-name { font-size: clamp(44px, 6vw, 84px); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; margin: 32px 0 0; color: #fff; }
 .close-band :focus-visible { outline-color: #fff; }
 
 /* 頁尾：columns + 法律列（照片授權一行） */
@@ -239,7 +238,7 @@ figure.pl-photo:hover img, a:hover > .pl-photo img { transform: scale(1.03); }
 .actionbar .btn-primary { width: 100%; min-height: 48px; }
 
 /* 菜單頁商品卡：4:3 照片、名稱、價格、描邊加入鈕 */
-.cards4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.cards4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
 .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 0;
     overflow: hidden; display: flex; flex-direction: column;
@@ -316,8 +315,7 @@ main { display: block; }
     .store-row .addr { grid-column: 1 / -1; }
     .store-row .tel { grid-column: 1; }
     .store-row .links { grid-column: 2; }
-    #menu { --h: 2; }
-    .section { padding-top: 96px; }
+    .section { padding: 56px 0; }
 }
 @media (max-width: 900px) {
     .nav-hide-m { display: none !important; }
@@ -335,12 +333,13 @@ main { display: block; }
     .actionbar { display: block; }
     body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
     .hero-photo { height: auto; flex: 1 1 292px; min-height: 292px; }
-    #menu, #reviews { --h: 2; }
     .hero h1 { font-size: 32px; }
     .hero-lead { font-size: 18px; }
     .hero-side .btn-primary { width: 100%; }
-    .hero-words { padding-bottom: 48px; }
-    .section { padding: 96px 0 48px; }
+    .hero-words { padding-bottom: 32px; }
+    .section { padding: 48px 0 40px; }
+    .moment-statement { padding: 40px 0; }
+    .close-band { padding: 56px 0 48px; }
     .section h2, .close-band h2 { font-size: 24px; }
     .cards4, .offer-photos { grid-template-columns: 1fr; }
     .offer-photos .pl-photo { aspect-ratio: 4 / 3; }
