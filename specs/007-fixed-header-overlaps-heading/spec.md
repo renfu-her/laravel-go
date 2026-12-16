@@ -51,3 +51,7 @@
 - 服務在 8001 正常運行（`Server running at http://127.0.0.1:8001`）。
 - 在伺服器上 `curl http://127.0.0.1:8001/css/site.css` grep 不到規則、`/cart` 回 400：原因是 curl 的 Host 是 `127.0.0.1`，不符合 `.env` 的 `APP_URL` 網域，被框架以 400 拒絕，與 CSS 內容無關。正確驗法要帶 Host：`curl -H "Host: huhu-demo.ai-tracks.com" http://127.0.0.1:8001/css/site.css`。
 - 因此正式機若仍顯示舊版面，剩下的解釋就是瀏覽器快取舊 `site.css`，用 Ctrl+F5 或無痕視窗確認即可。
+
+### 瀏覽器證據（2026-12-16 晚間，使用者回報）
+
+DevTools Elements 顯示 `main#top > div.wrap > section.section`，右側 Styles 只套到 `.section { padding: 64px 0 }`（`site.css:134`），沒有 `.wrap > section.section:first-child` 這條規則。伺服器磁碟檔案第 137 行有該規則，所以瀏覽器載入的是修復前的快取 CSS。清除快取（Ctrl+F5 硬重新整理或無痕視窗）後即會套用新規則，無需再改程式或重啟服務。
