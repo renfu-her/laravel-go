@@ -60,6 +60,15 @@ fi
 mkdir -p storage/app/public/uploads storage/framework/sessions storage/logs
 rm -f public/hot
 
+# CloudPanel 預設的 index.html／index.php 在專案根目錄（＝網站根目錄）時，
+# nginx 會先回這些檔案，擋住到 Go 程式的 reverse proxy（見 specs/006）。
+for stray in index.html index.php; do
+  if [ -f "$ROOT/$stray" ]; then
+    rm -f "$ROOT/$stray"
+    echo "==> 已移除網站根目錄的預設 $stray（會擋住 reverse proxy）"
+  fi
+done
+
 # 編譯二進位；伺服器沒裝 Go 時，改用預先編好的 huhu-server。
 if command -v go >/dev/null 2>&1; then
   echo "==> 編譯二進位 huhu-server"
