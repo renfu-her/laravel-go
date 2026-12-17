@@ -146,9 +146,17 @@ func TestMemberPagesRender(t *testing.T) {
 	client.Get("/login").AssertOK().AssertSee("會員登入").AssertSee("忘記密碼")
 	client.Get("/register").AssertOK().AssertSee("建立你的帳號").AssertSee("驗證信")
 	client.Get("/forgot-password").AssertOK().AssertSee("找回你的密碼")
-	// Header carries member and cart icons on public pages.
+	// Header carries always-visible member and cart icon buttons
+	// (icon-only, outside the collapsible nav).
 	client.Get("/menu").AssertOK().
+		AssertSee("header-icons").
+		AssertSee("header-icon-btn").
 		AssertSee("data-member-link").
 		AssertSee("data-cart-count").
 		AssertSee("購物車")
+
+	// Order lookup is the narrow card with the explanatory note.
+	client.Get("/order/lookup").AssertOK().
+		AssertSee("lookup-box").
+		AssertSee("輸入訂單編號與訂購時留的電話")
 }

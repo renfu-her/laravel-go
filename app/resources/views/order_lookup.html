@@ -14,19 +14,18 @@
             <div>
                 <p class="eyebrow">訂單查詢</p>
                 <h2>查這筆訂單的狀態</h2>
+                <p class="auth-note">輸入訂單編號與訂購時留的電話，即可查看這筆訂單的進度和明細。</p>
             </div>
         </div>
-        <div class="cardbox">
-            <form class="form-grid" id="lookupForm">
+        <div class="cardbox auth-box lookup-box">
+            <form id="lookupForm">
                 <label>訂單編號
                     <input type="text" id="lkNo" required maxlength="40" placeholder="例如 HB20261209120000xxxx">
                 </label>
                 <label>電話
                     <input type="tel" id="lkPhone" required maxlength="20" placeholder="訂購時留的電話">
                 </label>
-                <div class="row-actions" style="justify-content:flex-start">
-                    <button class="btn-line" type="submit" style="font-size:16px">查詢</button>
-                </div>
+                <button class="btn-primary auth-submit" type="submit">查詢</button>
             </form>
             <p id="lkMsg" class="form-error" hidden></p>
             <div id="lkResult" hidden>
