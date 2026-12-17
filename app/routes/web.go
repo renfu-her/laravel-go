@@ -12,6 +12,7 @@ import (
 	adminH "app/handlers/admin"
 	"app/handlers/cart"
 	"app/handlers/home"
+	"app/handlers/member"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
@@ -22,6 +23,23 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/checkout", cart.ShowCheckout)
 	route.Get("/order/success", cart.ShowSuccess)
 	route.Get("/order/lookup", cart.ShowLookup)
+
+	// Storefront member account (shares the users table/session with
+	// the backend; is_admin decides backend access).
+	route.Get("/login", member.ShowLogin)
+	route.Post("/login", member.StoreLogin)
+	route.Post("/logout", member.DestroySession)
+	route.Get("/register", member.ShowRegister)
+	route.Post("/register", member.StoreRegister)
+	route.Get("/account", member.ShowAccount)
+	route.Get("/email/verify", member.ShowVerifyNotice)
+	route.Post("/email/verify", member.ResendVerification)
+	route.Get("/email/verify/{id}/{hash}", member.VerifyEmailClick).Name("verification.verify")
+	route.Get("/forgot-password", member.ShowForgot)
+	route.Post("/forgot-password", member.StoreForgot)
+	route.Get("/password/reset/{token}", member.ShowReset).Name("password.reset")
+	route.Post("/password/reset/{token}", member.StoreReset)
+	route.Get("/api/auth/me", member.MeAPI)
 
 	// Session-backed storefront APIs (session lives in the web group).
 	route.Get("/api/menu", cart.MenuAPI)

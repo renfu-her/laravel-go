@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>忘記密碼｜呼呼鍋物</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">忘記密碼</p>
+                <h2>找回你的密碼</h2>
+            </div>
+        </div>
+        <div class="cardbox auth-box">
+            {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+            {{if .Notice}}<p class="form-notice">{{.Notice}}</p>{{end}}
+            <form method="POST" action="/forgot-password">
+                {{csrfField}}
+                <label>電子信箱
+                    <input type="email" name="email" value="{{.Email}}" required autocomplete="email">
+                </label>
+                <button class="btn-primary auth-submit" type="submit">寄送重設密碼連結</button>
+            </form>
+            <p class="auth-links">
+                <span>想起來了？<a href="/login">直接登入</a></span>
+            </p>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

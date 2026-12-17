@@ -76,6 +76,14 @@ button { font-family: inherit; }
 .main-nav a:hover { color: var(--ink); }
 .main-nav a:hover::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
 .main-nav .cart-link { font-variant-numeric: tabular-nums; }
+.main-nav .nav-icon-link { display: inline-flex; align-items: center; gap: 6px; }
+.main-nav .nav-icon-link svg { flex: none; }
+.cart-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    line-height: 1; font-variant-numeric: tabular-nums;
+}
 .nav-cta { margin-left: 8px; }
 .menu-toggle {
     display: none; margin-left: auto; background: none; border: 1px solid var(--line);
@@ -292,6 +300,25 @@ table.grid button:active { transform: translateY(1px) scale(.985); }
 }
 .form-grid textarea { min-height: 88px; resize: vertical; line-height: 1.625; }
 .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form-notice { background: #e9f4ec; color: var(--ok); border: 1px solid rgba(22, 128, 60, .25); border-radius: 2px; padding: 12px 16px; font-size: 14px; }
+.auth-box { max-width: 480px; }
+.auth-box label { display: block; font-size: 14px; font-weight: 500; color: var(--secondary); margin: 16px 0 0; }
+.auth-box label:first-of-type { margin-top: 0; }
+.auth-box input[type="email"], .auth-box input[type="password"], .auth-box input[type="text"] {
+    width: 100%; padding: 12px; min-height: 48px; font-size: 16px; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 2px; background: var(--card); color: var(--ink); margin-top: 8px;
+}
+.auth-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.auth-box .check-row { display: flex; align-items: center; gap: 8px; }
+.auth-submit { width: 100%; margin-top: 24px; }
+.auth-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0 0; font-size: 14px; }
+.auth-links a { color: var(--accent-deep); }
+.auth-note { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+.account-list { margin: 0; }
+.account-list div { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.account-list dt { min-width: 96px; color: var(--muted); font-size: 14px; }
+.account-list dd { margin: 0; }
+.inline-form { display: inline; margin: 0; }
 .status-line { display: flex; align-items: center; gap: 8px; font-size: 16px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 .status-line .st { color: var(--secondary); font-size: 14px; }

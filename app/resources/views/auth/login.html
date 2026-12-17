@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>會員登入｜呼呼鍋物</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">會員登入</p>
+                <h2>歡迎回來吃鍋</h2>
+            </div>
+        </div>
+        <div class="cardbox auth-box">
+            {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+            {{if .Notice}}<p class="form-notice">{{.Notice}}</p>{{end}}
+            <form method="POST" action="/login">
+                {{csrfField}}
+                {{if .Next}}<input type="hidden" name="next" value="{{.Next}}">{{end}}
+                <label>電子信箱
+                    <input type="email" name="email" value="{{.Email}}" required autocomplete="username">
+                </label>
+                <label>密碼
+                    <input type="password" name="password" required autocomplete="current-password">
+                </label>
+                <label class="check-row">
+                    <input type="checkbox" name="remember" value="1"> 記住我
+                </label>
+                <button class="btn-primary auth-submit" type="submit">登入</button>
+            </form>
+            <p class="auth-links">
+                <a href="/forgot-password">忘記密碼？</a>
+                <span>還沒有帳號？<a href="/register">立即註冊</a></span>
+            </p>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

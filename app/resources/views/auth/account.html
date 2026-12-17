@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>我的帳戶｜呼呼鍋物</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">我的帳戶</p>
+                <h2>你好，{{.User.Name}}</h2>
+            </div>
+        </div>
+        <div class="cardbox auth-box">
+            {{if .Notice}}<p class="form-notice">{{.Notice}}</p>{{end}}
+            <dl class="account-list">
+                <div><dt>姓名</dt><dd>{{.User.Name}}</dd></div>
+                <div><dt>電子信箱</dt><dd>{{.User.Email}}</dd></div>
+                <div><dt>信箱驗證</dt><dd>{{if .Verified}}已驗證{{else}}尚未驗證{{end}}</dd></div>
+            </dl>
+            {{if not .Verified}}
+            <p class="auth-note">尚未驗證信箱，請至信箱點驗證連結，或<a href="/email/verify">重新寄送驗證信</a>。</p>
+            {{end}}
+            <div class="row-actions">
+                <a class="btn-line" href="/menu">去點餐</a>
+                {{if .User.IsAdmin}}<a class="btn-line" href="/backend/news">後台管理</a>{{end}}
+                <form method="POST" action="/logout" class="inline-form">
+                    {{csrfField}}
+                    <button class="btn-ghost" type="submit">登出</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

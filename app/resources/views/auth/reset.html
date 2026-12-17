@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>設定新密碼｜呼呼鍋物</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">設定新密碼</p>
+                <h2>換一組新密碼</h2>
+            </div>
+        </div>
+        <div class="cardbox auth-box">
+            {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+            <form method="POST" action="/password/reset/{{.Token}}">
+                {{csrfField}}
+                <label>電子信箱
+                    <input type="email" name="email" value="{{.Email}}" required autocomplete="email">
+                </label>
+                <label>新密碼（至少 8 碼）
+                    <input type="password" name="password" required minlength="8" autocomplete="new-password">
+                </label>
+                <label>確認新密碼
+                    <input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password">
+                </label>
+                <button class="btn-primary auth-submit" type="submit">設定新密碼</button>
+            </form>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>

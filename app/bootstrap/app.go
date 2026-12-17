@@ -16,6 +16,7 @@ import (
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
+	appmail "app/mail"
 	"app/models"
 	"app/resources"
 	"app/routes"
@@ -53,6 +54,14 @@ func Options() laravel.Options {
 		Jobs:      jobs.All,
 
 		Services: laravel.BuildServices(services.New),
+
+		// The framework ships log/resend/ses/failover mailers only;
+		// register "smtp" so MAIL_MAILER=smtp with MAIL_HOST/PORT/
+		// SCHEME/USERNAME/PASSWORD works (e.g. Mailtrap).
+		Register: func(app *laravel.Registrar) error {
+			app.Mailer("smtp", appmail.NewSMTP(app.Env()))
+			return nil
+		},
 	}
 }
 

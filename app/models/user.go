@@ -2,10 +2,14 @@ package models
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	"strconv"
 	"time"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/db"
+	"go.laravel.com/mail"
 )
 
 type User struct {
@@ -38,4 +42,31 @@ func (u User) AuthRememberToken() string {
 
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
+}
+
+// HasVerifiedEmail implements auth.MustVerifyEmail.
+func (u User) HasVerifiedEmail() bool {
+	return u.EmailVerifiedAt != nil
+}
+
+// EmailForVerification implements auth.MustVerifyEmail.
+func (u User) EmailForVerification() string {
+	return u.Email
+}
+
+// MailAddress implements mail.Recipient.
+func (u User) MailAddress() mail.Address {
+	return mail.Address{Name: u.Name, Email: u.Email}
+}
+
+// FindUserByEmail returns the user with email, or nil when none exists.
+func FindUserByEmail(ctx context.Context, email string) (*User, error) {
+	user, err := db.Table("users").Where("email", "=", email).First[User](ctx)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
 }

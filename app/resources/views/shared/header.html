@@ -10,12 +10,28 @@
             <a href="/#news">最新消息</a>
             <a href="/#story">關於</a>
             <a class="nav-hide-m" href="/order/lookup">訂單查詢</a>
-            <a class="cart-link nav-hide-m" href="/cart">購物車 (<span data-cart-count>0</span>)</a>
+            <a class="nav-icon-link" href="/login" data-member-link aria-label="會員登入">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>
+                <span data-member-name>會員</span>
+            </a>
+            <a class="nav-icon-link cart-link" href="/cart" aria-label="購物車">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.2l2.5 11h10.6l2-8H6"/></svg>
+                <span>購物車</span>
+                <span class="cart-badge" data-cart-count>0</span>
+            </a>
         </nav>
         <script>
         (function () {
             fetch('/api/cart/count').then(function (r) { return r.json(); }).then(function (d) {
                 document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = d.count || 0; });
+            }).catch(function () {});
+            fetch('/api/auth/me').then(function (r) { return r.json(); }).then(function (d) {
+                if (!d.logged_in) return;
+                document.querySelectorAll('[data-member-link]').forEach(function (el) {
+                    el.setAttribute('href', '/account');
+                    el.setAttribute('aria-label', '我的帳戶');
+                });
+                document.querySelectorAll('[data-member-name]').forEach(function (el) { el.textContent = d.name || '會員'; });
             }).catch(function () {});
         })();
         </script>

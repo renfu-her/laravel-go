@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>會員註冊｜呼呼鍋物</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{template "shared.header" .}}
+<div class="wrap">
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">會員註冊</p>
+                <h2>建立你的帳號</h2>
+            </div>
+        </div>
+        <div class="cardbox auth-box">
+            {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+            <form method="POST" action="/register">
+                {{csrfField}}
+                <label>姓名
+                    <input type="text" name="name" value="{{.Name}}" required autocomplete="name">
+                </label>
+                <label>電子信箱
+                    <input type="email" name="email" value="{{.Email}}" required autocomplete="email">
+                </label>
+                <label>密碼（至少 8 碼）
+                    <input type="password" name="password" required minlength="8" autocomplete="new-password">
+                </label>
+                <label>確認密碼
+                    <input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password">
+                </label>
+                <button class="btn-primary auth-submit" type="submit">註冊</button>
+            </form>
+            <p class="auth-note">註冊後我們會寄一封驗證信到你的信箱，點連結完成驗證。</p>
+            <p class="auth-links">
+                <span>已有帳號？<a href="/login">直接登入</a></span>
+            </p>
+        </div>
+    </section>
+</div>
+{{template "shared.footer" .}}
+</body>
+</html>
