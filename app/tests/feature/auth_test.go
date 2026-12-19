@@ -143,7 +143,7 @@ func TestMemberForgotPasswordFlow(t *testing.T) {
 
 func TestMemberPagesRender(t *testing.T) {
 	client := tests.New(t)
-	client.Get("/login").AssertOK().AssertSee("會員登入").AssertSee("忘記密碼")
+	client.Get("/login").AssertOK().AssertSee("會員登入").AssertSee("忘記密碼").AssertSee("auth-center")
 	client.Get("/register").AssertOK().AssertSee("建立你的帳號").AssertSee("驗證信")
 	client.Get("/forgot-password").AssertOK().AssertSee("找回你的密碼")
 	// Header carries always-visible member and cart icon buttons
