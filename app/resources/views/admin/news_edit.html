@@ -67,7 +67,7 @@
                     <label class="checkline"><input type="checkbox" name="enabled" {{if .Enabled}}checked{{end}}> 啟用</label>
                     <label>消息圖片 *</label>
                     <div class="upload-box">
-                        {{if .Image}}<img id="imgPreview" src="{{.Image}}" alt="消息圖片預覽">{{else}}<img id="imgPreview" alt="" style="display:none">{{end}}
+                        {{if .ImageURL}}<img id="imgPreview" src="{{.ImageURL}}" alt="消息圖片預覽" onerror="this.style.display='none';document.getElementById('imgMsg').textContent='圖片讀不到，請重新上傳。'">{{else}}<img id="imgPreview" alt="" style="display:none">{{end}}
                         <div>
                             <input type="file" id="imgFile" accept="image/png,image/jpeg,image/gif">
                             <input type="hidden" name="image" id="imgUrl" value="{{.Image}}">

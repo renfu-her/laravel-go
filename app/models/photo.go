@@ -43,6 +43,16 @@ func DishImageURL(img *string, i int) string {
 	return pickStandin(dishStandins, i)
 }
 
+// NewsImageURL returns the news item's real image when it has one, else
+// the stand-in for its ID. Seeded news rows carry legacy paths
+// (news/*.jpg) with no files behind them, like the seeded dishes.
+func NewsImageURL(img *string, id int64) string {
+	if img != nil && isRealImage(*img) {
+		return *img
+	}
+	return pickStandin(dishStandins, int(id))
+}
+
 // DishImageSource is "client" for a real stored image, else "stand-in";
 // templates print it as data-source on the <img>.
 func DishImageSource(img *string) string {

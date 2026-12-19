@@ -55,6 +55,16 @@ func strOr(v *string) string {
 	return *v
 }
 
+// displayImage resolves a stored news image for admin thumbnails/previews:
+// empty stays empty (so the "no image" state shows), legacy seeded paths
+// fall back to a stand-in photo, real uploads pass through unchanged.
+func displayImage(s string, id int64) string {
+	if s == "" {
+		return ""
+	}
+	return models.NewsImageURL(&s, id)
+}
+
 func ListNews(r *web.Request) *web.Response {
 	keyword := strings.TrimSpace(r.URL.Query().Get("q"))
 	page, _ := strconv.Atoi(r.URL.Query().Get("page"))
@@ -105,7 +115,7 @@ func ListNews(r *web.Request) *web.Response {
 	for _, n := range items[start:end] {
 		data.Rows = append(data.Rows, NewsRow{
 			ID: n.ID, Title: n.Title, Subtitle: strOr(n.Subtitle),
-			Image: strOr(n.Image), Enabled: n.Enabled, Sort: n.Sort,
+			Image: displayImage(strOr(n.Image), n.ID), Enabled: n.Enabled, Sort: n.Sort,
 		})
 	}
 	return web.View("admin.news_index", data)
@@ -124,6 +134,7 @@ type NewsFormData struct {
 	Sort     string
 	Enabled  bool
 	Image    string
+	ImageURL string
 	Error    string
 	Saved    bool
 }
@@ -184,6 +195,7 @@ func nextNewsSort(r *web.Request) (int, error) {
 func StoreNews(r *web.Request) *web.Response {
 	form, msg := parseNewsForm(r)
 	form.Shell = shell(r, "news", "新增最新消息")
+	form.ImageURL = displayImage(form.Image, form.ID)
 	form.BodyHTML = template.HTML(form.Body)
 	if msg != "" {
 		form.Error = msg
@@ -236,7 +248,8 @@ func ShowNewsEdit(r *web.Request) *web.Response {
 		Title: n.Title, Sub: strOr(n.Subtitle), Summary: strOr(n.Summary),
 		Body: body, BodyHTML: template.HTML(body), Link: strOr(n.Link),
 		Sort: strconv.Itoa(n.Sort), Enabled: n.Enabled, Image: strOr(n.Image),
-		Saved: r.URL.Query().Get("saved") == "1",
+		ImageURL: displayImage(strOr(n.Image), n.ID),
+		Saved:    r.URL.Query().Get("saved") == "1",
 	})
 }
 
@@ -247,6 +260,7 @@ func UpdateNews(r *web.Request) *web.Response {
 	}
 	form, msg := parseNewsForm(r)
 	form.Shell = shell(r, "news", "編輯最新消息")
+	form.ImageURL = displayImage(form.Image, id)
 	form.IsEdit = true
 	form.ID = id
 	form.BodyHTML = template.HTML(form.Body)

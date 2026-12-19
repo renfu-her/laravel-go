@@ -110,6 +110,17 @@ func TestAdminNewsCRUD(t *testing.T) {
 	client.Get("/backend/news").AssertOK().AssertDontSee("12月限定（已更新）")
 }
 
+// Seeded news rows carry legacy image paths with no files behind them;
+// the edit preview and list thumbnail must show a stand-in photo instead
+// of a broken image, while the hidden field keeps the stored value.
+func TestAdminNewsSeededImagePreview(t *testing.T) {
+	client := loginAsAdmin(t)
+	client.Get("/backend/news/1/edit").AssertOK().
+		AssertSee("/img/photo-").
+		AssertSee(`value="news/fried-dough.jpg"`)
+	client.Get("/backend/news").AssertOK().AssertSee("/img/photo-")
+}
+
 func TestAdminUploadAcceptsImages(t *testing.T) {
 	client := loginAsAdmin(t)
 	client.Upload("/backend/uploads", nil, webtest.FakeImage("file", "promo.png", 40, 20)).
